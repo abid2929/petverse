@@ -86,3 +86,39 @@ function Backup(V) {
   </div>
   <div class="card" style="margin-top:16px"><div class="card-b"><b>How to restore · কিভাবে ফেরত আনবেন</b><ol class="mu" style="margin:8px 0 0;padding-left:20px;line-height:1.8"><li>cPanel → File Manager → website folder (public_html)</li><li>Upload the zip → right click → <b>Extract</b> (replace files)</li><li>Open the site and /admin. Everything is back. সব আগের মতো ফিরে আসবে।</li></ol></div></div>`;
 }
+
+/* ---------- Orders list v2 (owner's screenshot): photo, name + address, Chat/Call, success %, COD + paid select, date, status select ---------- */
+function oThumb(o) {
+  const it = (o.items || [])[0]; if (!it) return '<span class="o-ph o-ph0">🐾</span>';
+  const P = allProducts().find(x => x.id === it.id) || { i: it.i, r: "" };
+  const t = thumb(P, "o-ph"); return (t || '<span class="o-ph o-ph0">🐾</span>') + ((o.items || []).length > 1 ? `<em class="o-more">+${o.items.length - 1}</em>` : "");
+}
+function oRate(phone) {   // how many of this customer's finished orders were delivered
+  const L = (DB.orders || []).filter(o => o.phone === phone), done = L.filter(o => ["delivered", "cancelled", "returned"].includes(o.status));
+  if (!done.length) return L.length > 1 ? `<span class="o-rate n">${L.length} orders</span>` : '<span class="o-rate n">New</span>';
+  const p = Math.round(done.filter(o => o.status === "delivered").length / done.length * 100);
+  return `<span class="o-rate ${p >= 80 ? "g" : p >= 50 ? "y" : "r"}" title="${done.length} finished orders">${p}%</span>`;
+}
+const PAYN = { cod: "COD", bkash: "bKash", nagad: "Nagad" };
+orderTable = function (list, opts = {}) {
+  if (!list.length) return '<div class="empty">No orders here yet. এখানে এখনো কোনো অর্ডার নেই।</div>';
+  return `<div class="ol2">${list.map((o, k) => {
+    const d = new Date(o.t * 1000), wa = "https://wa.me/88" + encodeURIComponent(o.phone || "");
+    return `<div class="or">
+    <div class="or-id"><a href="#orders/${esc(o.no)}" onclick="viewOrder('${esc(o.no)}');return false">${esc(o.no)}</a>${o.src && o.src !== "website" ? `<span class="tag">${esc(o.src)}</span>` : ""}</div>
+    <div class="or-ph" onclick="viewOrder('${esc(o.no)}')">${oThumb(o)}</div>
+    <div class="or-cu"><b>${esc(o.name)}</b><span class="mu">${ic("pin", "width:13px;height:13px;color:#f0642a")} ${esc(o.address)}${o.area === "out" ? " · Outside Dhaka" : ""}</span></div>
+    <div class="or-ph2"><b>${esc(o.phone)}</b><span class="or-cc"><a class="wa" href="${wa}" target="_blank" rel="noopener">${ic("wa")} Chat</a><a class="call" href="tel:${esc(o.phone)}">${ic("phone")} Call</a></span>${oRate(o.phone)}</div>
+    <div class="or-am"><b>${tk(o.total)}</b><span class="o-pay ${o.pay === "cod" ? "" : "m"}">${ic("coins", "width:13px;height:13px")} ${PAYN[o.pay] || esc(o.pay)}</span>
+     <select class="o-sel" onchange="oQuick('${esc(o.no)}',{paid:this.value==='1'})"><option value="0" ${o.paid ? "" : "selected"}>${o.pay === "cod" ? "Due (COD) · বাকি" : "Not paid · বাকি"}</option><option value="1" ${o.paid ? "selected" : ""}>Paid · পরিশোধ</option></select></div>
+    <div class="or-dt">${ic("cal", "width:14px;height:14px")} <b>${d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</b><span class="mu">${ic("clock", "width:13px;height:13px")} ${d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}</span></div>
+    <div class="or-st">${statusPill(o.status)}<select class="o-sel" onchange="oQuick('${esc(o.no)}',{status:this.value})">${Object.keys(STATUS).map(s => `<option value="${s}" ${s === o.status ? "selected" : ""}>${STATUS[s]}</option>`).join("")}</select></div>
+    <div class="or-ac"><button title="View · দেখুন" onclick="viewOrder('${esc(o.no)}')">${ic("eye")}</button><button title="Print invoice · প্রিন্ট" onclick="invoice('${esc(o.no)}')">${ic("print")}</button></div>
+   </div>`}).join("")}</div>`;
+};
+async function oQuick(no, data) {
+  const j = await api("order_update", { no, ...data }); if (j.error) return toast(j.error);
+  toast(data.status ? "Status: " + STATUS[data.status] + " ✓" : data.paid ? "Marked paid ✓" : "Marked due ✓");
+  await load("orders", true); bell(); drawNav(); const y = scrollY; await route(); scrollTo(0, y);
+}
+I.pin = '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
