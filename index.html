@@ -880,7 +880,7 @@ html,body{overflow-x:clip;max-width:100%}.hs-t,.hs>*{min-width:0}.tabbar a{-webk
 .drawer.on~.toast{top:74px;bottom:auto}
 @media(min-width:761px){main section .grid:not(.sgrid):not(.all)>*:nth-child(n+9){display:none}}
 @media(max-width:760px){
- .lf h3{padding:0 14px}
+ .lf h3{padding:0 14px 8px}.lf h3:after{left:14px}
  .cts{padding:0 14px 8px!important}
  #contact .cts{grid-template-columns:1fr;gap:10px}
  #contact .ctc{padding:14px 16px}
@@ -917,10 +917,11 @@ header.top,nav.mn{animation-name:pvDownT}
 .ctc i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* footer logo horizontal */
 footer .flg{display:flex;align-items:center;gap:12px;margin-bottom:12px}footer .flg img.m{width:58px;height:auto;margin:0}footer .flg img.w{width:auto;height:30px;margin:0;display:block}footer .flg small{display:block;font-size:11px;color:var(--mg,#8a2a8f);font-style:italic;margin-top:3px}
-/* payment badges */
-.pay{gap:8px}.pay span{display:inline-flex!important;flex-direction:row!important;white-space:nowrap;align-items:center;gap:6px;color:#fff!important;padding:7px 12px;border-radius:10px;font-size:12.5px;letter-spacing:.2px;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
-.pay span svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.pay .pb{background:#e2136e}.pay .pn{background:linear-gradient(135deg,#ec1c24,#f7941d)}.pay .pr{background:#8c3494}.pay .pc{background:#0f8a5f}
+/* payment logos (same as Loom & Lustre) */
+.pay{gap:8px}.pl{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:76px;height:40px;background:#fff;border:1.5px solid #e3dcea;border-radius:9px;font-style:normal;box-sizing:border-box;flex:none;box-shadow:0 4px 12px -8px rgba(60,10,100,.35)}
+.pl img{display:block;max-width:58px;max-height:24px;width:auto;height:auto}.pl-nagad img{max-height:28px}.pl-bkash img{max-height:26px;max-width:62px}.pl-rocket img{max-height:27px}
+.pl-t{width:auto;padding:0 12px;color:#1f1b1c;font-size:12.5px;font-weight:700;white-space:nowrap}.pl-cod svg{width:18px;height:18px;fill:none;stroke:#1f8a4c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.pl{width:66px;height:36px}.pl img{max-width:50px;max-height:22px}.pl-t{width:auto}}
 .ofb{background:linear-gradient(90deg,#ffb703,#ff7a3d,#ff4d8d);color:#2a0a3d;text-align:center;font-weight:700;font-size:13.5px;padding:8px 14px;line-height:1.35}
 .ofb b{background:#2a0a3d;color:#ffd166;padding:2px 9px;border-radius:20px;margin:0 4px;white-space:nowrap}
 .ofb.off{background:linear-gradient(90deg,#f3e9ff,#ffe8f1);color:#4a0e7a;font-weight:600}.ofb.off b{background:#5b0f91;color:#fff}
@@ -1220,7 +1221,7 @@ footer .flg{display:flex;align-items:center;gap:12px;margin-bottom:12px}footer .
       <li><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-ph="address">Shop address, Dhaka, Bangladesh</span></li>
     </ul>
     <div class="soc"><a href="#" data-ph="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg></a><a href="https://wa.me/8801880972500" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4c-.4-.6-1-1.7-1-2.8 0-1.2.6-1.8.9-2 .2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a><a href="#" data-ph="youtube" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2-2C19 5 12 5 12 5s-7 0-9 .5a3 3 0 0 0-2 2A31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.5 3 3 0 0 0 2 2c2 .5 9 .5 9 .5s7 0 9-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-4.5 31 31 0 0 0-.5-4.5zM9.7 15.3V8.7L15.5 12z"/></svg></a><a href="#" data-ph="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></div>
-    <div class="pay"><span class="pb"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>bKash</span><span class="pn"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Nagad</span><span class="pr"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Rocket</span><span class="pc"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Cash on Delivery</span></div>
+    <div class="pay"><i class="pl pl-bkash"><img src="img/pay/bkash.svg" alt="bKash" width="64" height="24" loading="lazy"></i><i class="pl pl-nagad"><img src="img/pay/nagad.svg" alt="Nagad" width="64" height="24" loading="lazy"></i><i class="pl pl-rocket"><img src="img/pay/rocket.svg" alt="Rocket" width="64" height="24" loading="lazy"></i><i class="pl pl-t pl-cod"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Cash on Delivery</i></div>
     </div>
   </div>
   <div class="cp"><span>© <span id="yr">2026</span> PetVerse. All rights reserved. · <a href="#" onclick="trackOrder();return false">Track Order</a> · <a href="admin/" rel="nofollow">Admin</a></span></div>
@@ -1557,7 +1558,7 @@ function checkout(){const L=cartLines();if(!L.length){toast("Your cart is empty"
  <div class="co-r"><label class="co-o"><input type="radio" name="area" value="in" checked onchange="coSum()"><span>Inside Dhaka<small>${tk(+(d.inside??70))}</small></span></label><label class="co-o"><input type="radio" name="area" value="out" onchange="coSum()"><span>Outside Dhaka<small>${tk(+(d.outside??130))}</small></span></label></div>
  ${+d.free_over?`<p class="co-n">Free delivery on orders over ${tk(+d.free_over)}</p>`:""}${d.note?`<p class="co-n">${esc(d.note)}</p>`:""}
  <h4>Payment</h4>
- <div class="co-r"><label class="co-o"><input type="radio" name="pay" value="cod" checked onchange="coSum()"><span>Cash on Delivery</span></label>${pay.bkash?`<label class="co-o"><input type="radio" name="pay" value="bkash" onchange="coSum()"><span>bKash</span></label>`:""}${pay.nagad?`<label class="co-o"><input type="radio" name="pay" value="nagad" onchange="coSum()"><span>Nagad</span></label>`:""}</div>
+ <div class="co-r"><label class="co-o"><input type="radio" name="pay" value="cod" checked onchange="coSum()"><span>Cash on Delivery</span></label>${pay.bkash?`<label class="co-o"><input type="radio" name="pay" value="bkash" onchange="coSum()"><span><img src="img/pay/bkash.svg" alt="" width="40" height="18" style="height:18px;width:auto;vertical-align:middle;margin-right:6px">bKash</span></label>`:""}${pay.nagad?`<label class="co-o"><input type="radio" name="pay" value="nagad" onchange="coSum()"><span><img src="img/pay/nagad.svg" alt="" width="40" height="18" style="height:20px;width:auto;vertical-align:middle;margin-right:6px">Nagad</span></label>`:""}</div>
  <div id="coTrx" hidden><p class="co-n" id="coPayTx"></p><label>Transaction ID<input name="trx" maxlength="40"></label></div>
  <label>Note (optional)<input name="note" maxlength="300"></label>
  <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
