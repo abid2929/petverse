@@ -1105,6 +1105,12 @@ html,body{overflow-x:clip;max-width:100%}
 .mdr .md-t a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 4px;border-radius:12px;background:#faf7fd;font-size:12px;text-align:center;line-height:1.2;color:#2a1a3d}
 .md-t img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:9px;padding:4px}
 
+.mg-ico{display:grid;place-items:center;background:linear-gradient(135deg,#f3e9ff,#fff4e0);color:var(--pu)}
+.mg-ico svg{width:46%;height:46%;fill:currentColor;opacity:.75}
+.mg-h .mg-ico{width:100%;aspect-ratio:4/3;border-radius:12px}
+.mg-t .mg-ico{width:46px;height:46px;border-radius:10px;flex:none}
+.md-t .mg-ico{width:100%;aspect-ratio:1;border-radius:9px}
+
 /* hover lift must not be cut by the row: room above the tiles */
 .cts{padding-top:10px!important;margin-top:-6px!important}
 
@@ -1731,6 +1737,16 @@ function menuBrands(){const c={};Object.values(P).flat().forEach(x=>{if(x&&x.b&&
 const MPET={cat:0,dog:1,bird:2,rabbit:3,small:4,fish:5};
 const petPic=k=>{const r=PETS[MPET[k]??0];return r?US(r[0],400):""};
 const keyFromHref=h=>{const m=String(h||"").match(/^#shop\/([a-z]+)$/);return m&&P[m[1]]?m[1]:""};
+/* each menu item gets its OWN fitting photo; never the same photo twice in one menu (else a clean icon) */
+const MSVC=[[/vaccin/i,"Vaccination"],[/deworm/i,"Deworming"],[/medicated|shampoo/i,"Medicated Bathing"],[/groom/i,"Grooming"],[/medicine|pharmacy/i,"Pet Medicine Delivery"],[/home|vet/i,"Home Service"],[/book|appoint/i,"Assistant Vet Support"],[/nail/i,"Nail Cutting"],[/ear/i,"Ear Cleaning"],[/injection/i,"Injection"]];
+function mPic(t,hh,used,pk){const pre=pk==="dog"?/dog|puppy/i:pk==="bird"?/bird|parrot/i:pk==="rabbit"?/rabbit/i:null;const c=[];const pm=String(hh).match(/^#shop\/pet\/(\w+)/);
+ if(pm){const ix={bird:2,rabbit:3,hamster:4,fish:5}[pm[1]];if(ix!=null&&PETS[ix])c.push(US(PETS[ix][0],400))}
+ const k=keyFromHref(hh);if(k)(P[k]||[]).forEach(x=>{if(x.i||x.r||x.u)c.push(thumb(x))});
+ const sm=String(hh).match(/^#search\/(.+)$/);if(sm){const w=decodeURIComponent(sm[1]).toLowerCase();Object.values(P).flat().forEach(x=>{if((x.i||x.r||x.u)&&(x.n+" "+(x.t||"")).toLowerCase().includes(w)&&(!pre||pre.test(x.n+" "+(x.t||""))))c.push(thumb(x))})}
+ MSVC.forEach(([re,n])=>{if(re.test(t)){const s=SVC.find(s=>s[1]===n);if(s)c.push(US(s[4],400))}});
+ const u=c.find(s=>s&&!used.has(s));if(u){used.add(u);return u}return ""}
+const MICO='<svg viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="1.8"/><circle cx="9.5" cy="5.5" r="1.8"/><circle cx="14.5" cy="5.5" r="1.8"/><circle cx="18.5" cy="10" r="1.8"/><path d="M12 11c-3 0-6 4.5-6 7 0 1.5 1.2 2.5 3 2.5 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.8 0 3-1 3-2.5 0-2.5-3-7-6-7z"/></svg>';
+const mImg=(src,cls)=>src?`<img src="${esc(src)}" alt="" loading="lazy">`:`<span class="mg-ico">${MICO}</span>`;
 function catPic(h,fb){const k=keyFromHref(h);const L=k?(P[k]||[]):[];const x=L.find(x=>x.i||x.r||x.u);return x?thumb(x):fb}
 function picsOf(keys,n){const o=[];keys.forEach(k=>(P[k]||[]).forEach(x=>{if((x.i||x.r||x.u)&&+x.p>0)o.push(x)}));o.sort((a,b)=>(b.bs?1:0)-(a.bs?1:0));return o.slice(0,n)}
 const MKEYS={cat:["dry","wet","can","treat","toy","acc","litter"],dog:["dog"],bird:["small"],rabbit:["small"],small:["small"]};
@@ -1738,11 +1754,11 @@ const MTITLE={cat:"Cat",dog:"Dog",bird:"Bird",rabbit:"Rabbit",small:"Small Pet",
 const MALL={cat:"#shop/cat",dog:"#shop/dog",bird:"#shop/pet/bird",rabbit:"#shop/pet/rabbit",small:"#shop/small",pharmacy:"#services"};
 function megaPanel(k){const L=MENU[k];if(!L)return "";const pet=petPic(k);
  const cols=L.filter(r=>r[2]),singles=L.filter(r=>!r[2]);
- const col=([t,hh,sub])=>`<div class="mg-c"><a class="mg-h" href="${hh}"><img src="${esc(catPic(hh,pet))}" alt="" loading="lazy" onerror="this.src='${esc(pet)}'"><span>${esc(t)}</span></a>${sub.map(([t2,h2])=>`<a href="${h2}">${esc(t2)}</a>`).join("")}</div>`;
+ const used=new Set();const col=([t,hh,sub])=>`<div class="mg-c"><a class="mg-h" href="${hh}">${mImg(mPic(t,hh,used,k))}<span>${esc(t)}</span></a>${sub.map(([t2,h2])=>`<a href="${h2}">${esc(t2)}</a>`).join("")}</div>`;
  let left=cols.map(col).join("");
- if(singles.length)left+=`<div class="mg-c mg-s">${cols.length?`<b class="mg-k">More</b>`:""}${singles.map(([t,hh])=>`<a class="mg-t" href="${hh}"><img src="${esc(catPic(hh,pet))}" alt="" loading="lazy"><span>${esc(t)}</span></a>`).join("")}</div>`;
+ if(singles.length)left+=`<div class="mg-c mg-s">${cols.length?`<b class="mg-k">More</b>`:""}${singles.map(([t,hh])=>`<a class="mg-t" href="${hh}">${mImg(mPic(t,hh,used,k))}<span>${esc(t)}</span></a>`).join("")}</div>`;
  let right;
- if(k==="pharmacy"){right=`<div class="mg-ph">${SVC.slice(0,4).map(s=>`<a href="#booking"><img src="${US(s[4],300)}" alt="" loading="lazy"><span>${esc(s[1])}</span></a>`).join("")}</div>`}
+ if(k==="pharmacy"){right=`<div class="mg-ph">${SVC.filter(s=>!used.has(US(s[4],400))&&s[1]!=="Pet Food & Accessories").slice(0,4).map(s=>`<a href="#booking"><img src="${US(s[4],300)}" alt="" loading="lazy"><span>${esc(s[1])}</span></a>`).join("")}</div>`}
  else{const ps=picsOf(MKEYS[k]||[],k==="cat"?3:2);
   right=`<a class="mg-pet" href="${MALL[k]}"><img src="${esc(pet)}" alt="" loading="lazy"><span><small>PetVerse</small><b>Shop all ${esc(MTITLE[k])}</b><i>View all →</i></span></a>`+
    (ps.length?`<div class="mg-pp"><b class="mg-k">Popular</b>${ps.map(x=>`<a href="#p/${x.id}"><span class="im"><img src="${esc(thumb(x))}" alt="" loading="lazy"></span><span class="tx">${esc(x.n)}<em>${tk(x.p)}</em></span></a>`).join("")}</div>`:"")}
@@ -1753,7 +1769,7 @@ function buildMenu(){
  document.querySelectorAll("#mn .dd").forEach(d=>{const k=d.dataset.m;const old=d.querySelector(".ddp");if(old)old.remove();
   d.insertAdjacentHTML("beforeend",k==="brands"?brandPanel():megaPanel(k))});
  const M=document.getElementById("mdl");if(!M)return;
- const tiles=(k,L)=>{const pet=petPic(k);const T=L.filter(r=>/^#shop\//.test(r[1])).slice(0,6);return T.length?`<div class="md-t">${T.map(([t,hh])=>`<a href="${hh}"><img src="${esc(catPic(hh,pet))}" alt="" loading="lazy"><span>${esc(t)}</span></a>`).join("")}</div>`:""};
+ const tiles=(k,L)=>{const used=new Set();const T=L.slice(0,6);return T.length?`<div class="md-t">${T.map(([t,hh])=>`<a href="${hh}">${mImg(mPic(t,hh,used,k))}<span>${esc(t)}</span></a>`).join("")}</div>`:""};
  const grp=(k,t,hh,L)=>`<details><summary><img class="md-i" src="${esc(k==="pharmacy"?US(SVC[0][4],120):petPic(k))}" alt="">${esc(t)}${MCH}</summary><div class="sub">${tiles(k,L)}<a href="${hh}"><b>All ${esc(t)}</b></a>${L.map(([t2,h2,sub])=>sub?`<details><summary>${esc(t2)}${MCH}</summary><div class="sub">${sub.map(([t3,h3])=>`<a href="${h3}">${esc(t3)}</a>`).join("")}</div></details>`:`<a href="${h2}">${esc(t2)}</a>`).join("")}</div></details>`;
  M.innerHTML=`<a class="one" href="#">Home</a><a class="one oz" href="#shop/offers">Offer Zone</a>`+grp("cat","Cat","#shop/cat",MENU.cat)+grp("dog","Dog","#shop/dog",MENU.dog)+grp("bird","Bird","#shop/pet/bird",MENU.bird)+grp("rabbit","Rabbit","#shop/pet/rabbit",MENU.rabbit)+grp("small","Small Pet","#shop/small",MENU.small)
   +`<details><summary><span class="md-i md-bi">B</span>Shop By Brands${MCH}</summary><div class="brs">${menuBrands().map(([b])=>`<a href="#shop/brand/${encodeURIComponent(b)}">${esc(b)}</a>`).join("")}</div></details>`
@@ -2042,7 +2058,7 @@ window.svRoute=function(again){
  if(SECS[h]){document.body.classList.remove("sv-on","sv-pd");document.body.classList.add("sec-on");secPage(h);navOn(h);if(h!==last){const top=()=>scrollTo({top:0,behavior:"instant"});top();requestAnimationFrame(top);setTimeout(top,60)}last=h;return}
  if(document.body.classList.contains("sec-on")){document.body.classList.remove("sec-on");document.querySelectorAll("main>.sec-show").forEach(e=>e.classList.remove("sec-show"));if(!/^(shop|search|p|wishlist)/.test(h)){document.title=HOME_T;SV.innerHTML="";}}
  const m=h.match(/^(shop|search|p|wishlist)(?:\/(.*))?$/);
- if(!m){document.body.classList.remove("sv-pd");if(document.body.classList.contains("sv-on")){document.body.classList.remove("sv-on");document.title=HOME_T;SV.innerHTML="";const t=h&&document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:"instant"}),30);else{const y=window._homeY||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),80)}}else if(last&&!h)scrollTo(0,0);last="";navOn(h);return}
+ if(!m){document.body.classList.remove("sv-pd");if(document.body.classList.contains("sv-on")){document.body.classList.remove("sv-on");document.title=HOME_T;SV.innerHTML="";const t=h&&document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:"instant"}),30);else{const y=window._homeY||0;scrollTo({top:y,left:0,behavior:"instant"});requestAnimationFrame(()=>scrollTo({top:y,left:0,behavior:"instant"}));setTimeout(()=>scrollTo({top:y,left:0,behavior:"instant"}),80)}}else if(last&&!h)scrollTo({top:0,left:0,behavior:"instant"});last="";navOn(h);return}
  const changed=h!==last;if(changed&&!again){st.brand=""}
  if(!document.body.classList.contains("sv-on")&&!document.body.classList.contains("sec-on"))window._homeY=scrollY;
  if(changed&&!again){SV.classList.remove("pg-in");void SV.offsetWidth;SV.classList.add("pg-in")}
@@ -2052,7 +2068,7 @@ window.svRoute=function(again){
  else if(m[1]==="wishlist")shopPage("wish");
  else{const r=m[2]||"";r==="brands"?brandPage():r.startsWith("brand/")?shopPage("",r.slice(6)):shopPage(r)}
  navOn(h.startsWith("shop/brand")?"shop/brands":h);
- if(changed&&!again)scrollTo(0,0);last=h};
+ if(changed&&!again)scrollTo({top:0,left:0,behavior:"instant"});last=h};
 addEventListener("hashchange",()=>{closeCart&&closeCart();pvClose&&pvClose();svRoute()});
 /* header wishlist opens the wishlist page */
 document.querySelectorAll('header .ib[onclick*="wishlist"]').forEach(a=>{a.removeAttribute("onclick");a.href="#wishlist"});
