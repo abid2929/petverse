@@ -1,12 +1,20 @@
 <?php
 /* PetVerse homepage: serves index.html with the SEO, Facebook Pixel and Google Analytics settings from the admin panel. */
+// first install / missing file: copy the shipped default data (live data in data/*.json is never overwritten by a new zip)
+foreach ((array)@glob(__DIR__ . '/data/default/*.json') as $df) { $lf = __DIR__ . '/data/' . basename((string)$df); if (!is_file($lf)) @copy((string)$df, $lf); }
 $html = (string)@file_get_contents(__DIR__ . '/index.html');
 $site = json_decode((string)@file_get_contents(__DIR__ . '/data/site.json'), true);
 $base = (((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') ? 'https' : 'http') . '://' . preg_replace('/[^a-z0-9.\-:]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
 $html = str_replace(['<link rel="canonical" href="./">', 'content="img/', '"image":"img/'], ['<link rel="canonical" href="' . $base . '"><meta property="og:url" content="' . $base . '">', 'content="' . $base . 'img/', '"image":"' . $base . 'img/'], $html);
 if (!is_array($site)) $site = [];
 $h = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
-$seo = $site['seo'] ?? []; $px = trim((string)($site['pixel']['id'] ?? '')); $ga = trim((string)($seo['ga'] ?? ''));
+$seo = $site['seo'] ?? [];
+// old built-in SEO text (not typed by the owner) -> use the newer built-in text
+$OLD = ["PetVerse Pet Shop in Bashundhara & Baridhara, Dhaka | Cat Food, Vet & Grooming", "PetVerse pet shop in Bashundhara R/A, Dhaka. Cat food, dog food, litter and accessories with fast home delivery to Bashundhara, Baridhara, Gulshan and Badda. Vaccination, grooming and home vet service. Call 01880972500.", "pet shop Bashundhara, pet shop Baridhara, cat food Bashundhara, vet service Bashundhara, pet grooming Baridhara, home vet service Dhaka, cat food Dhaka, pet shop Dhaka, PetVerse"];
+if (($seo['title'] ?? '') === $OLD[0]) $seo['title'] = "PetVerse Pet Shop in Bashundhara, Baridhara, Badda & Rampura, Dhaka | Cat Food, Vet & Grooming";
+if (($seo['desc'] ?? '') === $OLD[1]) $seo['desc'] = "PetVerse pet shop in Bashundhara R/A, Dhaka. Cat food, dog food, litter and accessories with fast home delivery to Bashundhara, Baridhara, Badda, Rampura, Gulshan and all Dhaka. Vaccination, grooming and home vet service in Dhaka. Call 01880972500.";
+if (($seo['keys'] ?? '') === $OLD[2]) $seo['keys'] = "pet shop Bashundhara, pet shop Baridhara, pet shop Badda, pet shop Rampura, cat food Bashundhara, cat food Badda, cat food Rampura, vet service Bashundhara, home vet service Dhaka, pet grooming Baridhara, pet vaccination Dhaka, cat food Dhaka, pet shop Dhaka, PetVerse";
+ $px = trim((string)($site['pixel']['id'] ?? '')); $ga = trim((string)($seo['ga'] ?? ''));
 if (!empty($seo['title'])) $html = preg_replace('~<title>.*?</title>~s', '<title>' . $h($seo['title']) . '</title>', $html, 1);
 if (!empty($seo['desc'])) $html = preg_replace('~<meta property="og:description" content="[^"]*">~', '<meta property="og:description" content="' . $h($seo['desc']) . '">', $html, 1);
 if (!empty($seo['desc'])) $html = preg_replace('~<meta name="description" content="[^"]*">~', '<meta name="description" content="' . $h($seo['desc']) . '">', $html, 1);

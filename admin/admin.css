@@ -252,3 +252,17 @@ body:has(#login:not([hidden])) #tabbar,body:has(#login:not([hidden])) .fab{displ
 .cpick{display:grid;gap:12px}.cpick button{display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-align:left}.cpick button:hover{border-color:#7c3aed;background:#faf6ff}.cpick small{display:block;font-weight:400;color:var(--mu);font-size:12.5px}
 .cpick i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
 .mkt td:nth-child(2){min-width:170px}.mkt td:nth-child(5){min-width:110px}
+/* v3.5 fixes: bell above the menu, menu never shows a scrollbar or cuts items */
+.hd .bell-wrap{position:relative;z-index:70}
+.hd .bell-pop{z-index:80;background:#fff;opacity:1}
+.tnav{scrollbar-width:none;-ms-overflow-style:none}.tnav::-webkit-scrollbar{display:none;width:0;height:0}
+@media(min-width:761px){.tnav{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;row-gap:6px}.tn{flex:0 0 auto!important}}
+/* phone: wide tables scroll inside their card, the page itself never slides sideways */
+html,body{overflow-x:clip;max-width:100%}
+.view{min-width:0;max-width:100%}
+.card:has(table),.tbl-w{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){.view .card{max-width:100%}.tbl th,.tbl td{white-space:normal}}
+/* PC menu: neat equal rows instead of one cut-off line (12 items → 2 rows of 6 on laptops, 1 row on wide screens) */
+@media(min-width:761px){.tnav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px!important}.tn{justify-content:center;min-width:0}.tn span{min-width:0}.tn b,.tn small{overflow:hidden;text-overflow:ellipsis}.tn svg{display:block!important}}
+@media(min-width:1100px){.tnav{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1099px){.tnav{grid-template-columns:repeat(5,minmax(0,1fr))}.tn svg{display:none!important}}

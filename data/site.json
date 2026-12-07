@@ -1,47 +1,47 @@
 {
- "store": {
-  "name": "PetVerse",
-  "tagline": "Caring for Every Paw, Every Need!",
-  "phone": "01880972500",
-  "whatsapp": "8801880972500",
-  "email": "",
-  "address": "Bashundhara R/A, Dhaka",
-  "facebook": "",
-  "hours": "Open every day, 9am to 10pm"
- },
- "delivery": {
-  "inside": 70,
-  "outside": 130,
-  "free_over": 0,
-  "note": "Inside Dhaka 1-2 days, outside Dhaka 2-4 days."
- },
- "payment": {
-  "cod": 1,
-  "bkash": "",
-  "nagad": "",
-  "note": "Send money and write the transaction ID at checkout."
- },
- "cms": {
-  "ticker": [
-   "🚚 Fast home delivery inside Dhaka",
-   "💉 Vaccination, deworming & grooming: book today",
-   "🐱 All top cat food brands at our Bashundhara R/A branch"
-  ],
-  "about": "",
-  "deal": {
-   "id": "dry3",
-   "ends": ""
-  },
-  "announce": ""
- },
- "seo": {
-  "title": "PetVerse Pet Shop in Bashundhara & Baridhara, Dhaka | Cat Food, Vet & Grooming",
-  "desc": "PetVerse pet shop in Bashundhara R/A, Dhaka. Cat food, dog food, litter and accessories with fast home delivery to Bashundhara, Baridhara, Gulshan and Badda. Vaccination, grooming and home vet service. Call 01880972500.",
-  "keys": "pet shop Bashundhara, pet shop Baridhara, cat food Bashundhara, vet service Bashundhara, pet grooming Baridhara, home vet service Dhaka, cat food Dhaka, pet shop Dhaka, PetVerse",
-  "ga": "",
-  "gsv": ""
- },
- "pixel": {
-  "id": ""
- }
+    "store": {
+        "name": "PetVerse",
+        "tagline": "Caring for Every Paw, Every Need!",
+        "phone": "01880972500",
+        "whatsapp": "8801880972500",
+        "email": "",
+        "address": "Bashundhara R/A, Dhaka",
+        "facebook": "",
+        "hours": "Open every day, 9am to 10pm"
+    },
+    "delivery": {
+        "inside": 70,
+        "outside": 130,
+        "free_over": 0,
+        "note": "Inside Dhaka 1-2 days, outside Dhaka 2-4 days."
+    },
+    "payment": {
+        "cod": 1,
+        "bkash": "",
+        "nagad": "",
+        "note": "Send money and write the transaction ID at checkout."
+    },
+    "cms": {
+        "ticker": [
+            "🚚 Fast home delivery inside Dhaka",
+            "💉 Vaccination, deworming & grooming: book today",
+            "🐱 All top cat food brands at our Bashundhara R/A branch"
+        ],
+        "about": "",
+        "deal": {
+            "id": "dry3",
+            "ends": ""
+        },
+        "announce": ""
+    },
+    "seo": {
+        "title": "PetVerse Pet Shop in Bashundhara, Baridhara, Badda & Rampura, Dhaka | Cat Food, Vet & Grooming",
+        "desc": "PetVerse pet shop in Bashundhara R/A, Dhaka. Cat food, dog food, litter and accessories with fast home delivery to Bashundhara, Baridhara, Badda, Rampura, Gulshan and all Dhaka. Vaccination, grooming and home vet service in Dhaka. Call 01880972500.",
+        "keys": "pet shop Bashundhara, pet shop Baridhara, pet shop Badda, pet shop Rampura, cat food Bashundhara, cat food Badda, cat food Rampura, vet service Bashundhara, home vet service Dhaka, pet grooming Baridhara, pet vaccination Dhaka, cat food Dhaka, pet shop Dhaka, PetVerse",
+        "ga": "",
+        "gsv": ""
+    },
+    "pixel": {
+        "id": ""
+    }
 }

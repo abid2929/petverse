@@ -47,7 +47,7 @@ Inventory = async function (V, filter) {
 
 /* ---------- phone app: home screen + push notifications ---------- */
 const b64ToU8 = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); s += "===".slice((s.length + 3) % 4); const r = atob(s); return Uint8Array.from(r, c => c.charCodeAt(0)) };
-if ("serviceWorker" in navigator && !DEMO_URL()) navigator.serviceWorker.register("sw.js").catch(() => { });
+if ("serviceWorker" in navigator && !DEMO_URL() && !/PetVerseAdminApp/.test(navigator.userAgent)) navigator.serviceWorker.register("sw.js").catch(() => { });
 function DEMO_URL() { return location.protocol === "file:" }
 async function pushOn(b) {
   if (typeof DEMO !== "undefined" && DEMO) return toast("Demo: notifications work on the real site");
@@ -69,12 +69,19 @@ async function pushOn(b) {
 let _inst = null; addEventListener("beforeinstallprompt", e => { e.preventDefault(); _inst = e; $$(".appcard .inst").forEach(x => x.hidden = false) });
 async function appInstall() { if (_inst) { _inst.prompt(); _inst = null } else toast("Chrome ⋮ menu → Add to Home screen / Install app") }
 function appCard() {
+  if (INAPP()) return "";
   let on = false; try { on = localStorage.getItem("pv_push") === "1" && Notification.permission === "granted" } catch (e) { }
   if (on || (typeof DEMO !== "undefined" && DEMO) || !can("orders")) return "";
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   return `<div class="appcard"><div><b>📲 নতুন অর্ডার ফোনে নোটিফিকেশনে পান</b><p>${standalone ? "নিচের বোতাম চাপুন → Allow।" : "প্রথমে Admin টা হোম স্ক্রিনে নিন (Install), তারপর নোটিফিকেশন চালু করুন।"} নোটিফিকেশন চাপলেই প্রোডাক্টের ছবি সহ অর্ডার দেখবেন।</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">${standalone ? "" : `<button class="btn w s inst" onclick="appInstall()">⬇ Install app</button>`}<button class="btn s" onclick="pushOn(this)">🔔 Turn on</button></div></div>`;
 }
 { const _r = route; route = async function () { await _r(); const p = (location.hash.slice(1) || "dashboard").split("/")[0]; if (p === "dashboard" || p === "orders") { const c = appCard(); if (c && !$(".appcard")) { const V = $("#view"), t = V.querySelector(".ph"); (t || V.firstChild) ? (t || V.firstElementChild).insertAdjacentHTML("afterend", c) : V.insertAdjacentHTML("afterbegin", c) } } } }
+
+/* ---------- Android admin app (PetVerse Admin APK): native order alerts ---------- */
+const INAPP = () => !!(window.PVApp && /PetVerseAdminApp/.test(navigator.userAgent));
+async function appLink() { if (!INAPP() || !ME || !can("orders")) return; try { if (PVApp.hasKey()) return; const j = await api("app_key", {}); if (j.key) { PVApp.setKey(j.key); toast("✓ এই ফোনে নতুন অর্ডারের নোটিফিকেশন চালু") } } catch (e) { } }
+{ const _lo = logout; logout = async function () { try { if (INAPP()) PVApp.clearKey() } catch (e) { } return _lo() } }
+{ const _r2 = route; route = async function () { await _r2(); appLink() } }
 /* new orders while the app is open: refresh the list + badge every minute */
 setInterval(async () => { if (document.hidden || (typeof DEMO !== "undefined" && DEMO) || !ME || !can("orders")) return; const before = (DB.orders || []).length; await load("orders", true); if ((DB.orders || []).length > before) { drawNav(); if ((location.hash.slice(1) || "dashboard").startsWith("orders") && !$("#modal").hidden === false) route(); toast("🛒 নতুন অর্ডার এসেছে!") } }, 60000);
 
@@ -92,3 +99,16 @@ async function mktPrice(b) {
     go.disabled = true; if (await save("products")) { toast(n + " prices updated ✓"); closeModal(); route() } else go.disabled = false;
   };
 }
+
+/* ---------- keep every product photo on this server (so a photo never disappears if another website removes it) ---------- */
+async function savePhotos(b) {
+  if (typeof DEMO !== "undefined" && DEMO) return toast("Demo: works on the real site");
+  await load("products", true); const U = new Set();
+  for (const k in (DB.products || {})) for (const x of (DB.products[k] || [])) for (const u of [x.r, x.i, ...(Array.isArray(x.ph) ? x.ph : [x.ph]), ...(x.g || [])]) if (typeof u === "string" && /^https:\/\//.test(u) && !/unsplash|wa\.me/.test(u)) U.add(u);
+  const L = [...U]; let ok = 0, n = 0; b.disabled = true;
+  for (const u of L) { for (const w of [480, 800]) { try { const r = await fetch("../img.php?w=" + w + "&u=" + encodeURIComponent(u), { cache: "no-store" }); if (r.ok && /image/.test(r.headers.get("content-type") || "")) ok++ } catch (e) { } }
+    n++; b.textContent = "Saving… " + n + " / " + L.length }
+  b.disabled = false; b.textContent = "✓ Done: " + n + " photos saved on your server";
+  toast("✓ " + n + "টা ছবি আপনার সার্ভারে সেভ হয়েছে");
+}
+{ const _bk = Backup; Backup = function (V) { const r = _bk(V); if (ME && ME.role === "super") V.insertAdjacentHTML("beforeend", `<div class="card" style="margin-top:16px"><div class="card-b"><h3 style="margin:0 0 6px">Save all product photos to your server <small class="bn">সব ছবি নিজের সার্ভারে রাখুন</small></h3><p class="mu" style="margin:0 0 12px">Many product photos come from other shop websites. Press once: every photo is copied to your own hosting, so the shop keeps working even if those websites change. ছবিগুলো আপনার হোস্টিং এ কপি হয়ে থাকবে, অন্য সাইট ছবি সরালেও আপনার দোকানে ছবি থাকবে। ৫-১০ মিনিট লাগতে পারে, পেজ বন্ধ করবেন না।</p><button class="btn" onclick="savePhotos(this)">Save all photos now</button></div></div>`); return r } }

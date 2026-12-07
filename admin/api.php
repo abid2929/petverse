@@ -54,6 +54,26 @@ if ($a === 'login') {
 }
 if ($a === 'logout') { $_SESSION = []; session_destroy(); out(['ok' => 1]); }
 
+// Android admin app: background check for new orders/bookings with a device key (no login cookie needed)
+if ($a === 'app_poll') {
+  $k = (string)($_GET['k'] ?? ''); $since = (int)($_GET['since'] ?? 0); $now = time();
+  $dev = null; if (strlen($k) >= 32) foreach ((pv_read('push')['app'] ?? []) as $d) if (hash_equals((string)$d['h'], hash('sha256', $k))) { $dev = $d; break; }
+  if (!$dev) out(['error' => 'key'], 403);
+  $okU = false; foreach ($users as $u) if (($u['u'] ?? '') === $dev['u'] && !empty($u['on'])) $okU = true;
+  if (!$okU) out(['error' => 'key'], 403);
+  $L = [];
+  if ($since > 0) {
+    $all = null;
+    foreach (array_slice(pv_read('orders'), 0, 30) as $o) { if ((int)($o['t'] ?? 0) <= $since) continue; $all = $all ?? pv_all_products();
+      $i = $o['items'][0] ?? []; $n = count($o['items'] ?? []); $x = $all[$i['id'] ?? ''] ?? [];
+      $L[] = ['t' => (int)$o['t'], 'title' => 'নতুন অর্ডার ' . $o['no'] . ' · ৳' . $o['total'], 'body' => ($i['n'] ?? '') . ($n > 1 ? ' + আরো ' . ($n - 1) . 'টি' : '') . ' · ' . ($o['name'] ?? '') . ' ' . ($o['phone'] ?? ''), 'image' => pv_img_url((string)($x['i'] ?? ($i['i'] ?? '')), (string)($x['r'] ?? '')), 'url' => '#orders', 'tag' => (string)$o['no']]; }
+    foreach (array_slice(pv_read('bookings'), 0, 20) as $b) { if ((int)($b['t'] ?? 0) <= $since) continue;
+      $L[] = ['t' => (int)$b['t'], 'title' => 'নতুন বুকিং ' . ($b['no'] ?? ''), 'body' => ($b['service'] ?? '') . ' · ' . ($b['name'] ?? '') . ' ' . ($b['phone'] ?? ''), 'image' => '', 'url' => '#bookings', 'tag' => (string)($b['no'] ?? '')]; }
+    usort($L, fn($p, $q) => $p['t'] <=> $q['t']); $L = array_slice($L, -5);
+  }
+  pv_update('push', function ($P) use ($dev, $now) { foreach ($P['app'] as &$d) if ($d['h'] === $dev['h']) $d['seen'] = $now; return $P; });
+  out(['now' => $now, 'items' => $L]);
+}
 if (!me()) out(['error' => 'login'], 401);
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals($_SESSION['csrf'] ?? '', (string)($_SERVER['HTTP_X_PV'] ?? ''))) out(['error' => 'Session expired. Please log in again.'], 403);
 
@@ -244,6 +264,11 @@ if ($a === 'push_sub') {
   $u = me()['u'];
   pv_update('push', function ($P) use ($ep, $u) { $P['subs'] = array_values(array_filter($P['subs'] ?? [], fn($x) => ($x['endpoint'] ?? '') !== $ep)); $P['subs'][] = ['endpoint' => $ep, 'u' => $u, 't' => time()]; $P['subs'] = array_slice($P['subs'], -20); return $P; });
   out(['ok' => 1]);
+}
+if ($a === 'app_key') {   // the Android admin app asks once after login; only a hash is kept on the server
+  $tok = bin2hex(random_bytes(24)); $u = me()['u'];
+  pv_update('push', function ($P) use ($tok, $u) { $P['app'] = array_slice(array_merge($P['app'] ?? [], [['h' => hash('sha256', $tok), 'u' => $u, 't' => time()]]), -10); return $P; });
+  out(['key' => $tok]);
 }
 if ($a === 'push_test') { pv_push_all(); out(['ok' => 1]); }
 if ($a === 'push_last') {   // what the phone notification shows

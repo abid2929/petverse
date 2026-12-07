@@ -13,6 +13,7 @@ function pv_path(string $name): string {
 }
 function pv_read(string $name, $default = []) {
   $f = pv_path($name);
+  if (!is_file($f) && in_array($name, PV_PUBLIC, true) && is_file(PV_ROOT . "/data/default/$name.json")) $f = PV_ROOT . "/data/default/$name.json";   // fresh install: shipped defaults
   if (!is_file($f)) return $default;
   $s = (string)file_get_contents($f);
   if (strpos($s, PV_GUARD) === 0) $s = substr($s, strlen(PV_GUARD));

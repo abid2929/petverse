@@ -24,8 +24,11 @@ foreach (['data/products.json', 'data/banners.json', 'data/categories.json', 'da
   if ($t !== '' && (strpos($t, $u) !== false || strpos($t, $esc) !== false || strpos($t, htmlspecialchars($u, ENT_QUOTES)) !== false)) { $ok = true; break; }
 }
 if (!$ok || !function_exists('imagecreatefromstring') || !function_exists('curl_init')) go_original($u);
+$src = $u;   // arogga photos carry a watermark overlay instruction inside the URL: fetch the clean version
+if (preg_match('~^https://cdn2\.arogga\.com/([A-Za-z0-9+/=_-]+)(.*)$~', $u, $m)) { $j = json_decode((string)base64_decode(strtr($m[1], '-_', '+/')), true);
+  if (is_array($j) && isset($j['edits']['overlayWith'])) { unset($j['edits']['overlayWith']); $src = 'https://cdn2.arogga.com/' . rtrim(base64_encode((string)json_encode($j, JSON_UNESCAPED_SLASHES)), '=') . $m[2]; } }
 
-$ch = curl_init($u);
+$ch = curl_init($src);
 curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3, CURLOPT_TIMEOUT => 12, CURLOPT_CONNECTTIMEOUT => 6,
   CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_USERAGENT => 'Mozilla/5.0 (PetVerse image cache)', CURLOPT_MAXFILESIZE => 12000000]);
 $raw = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
