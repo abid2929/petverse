@@ -112,3 +112,54 @@ async function savePhotos(b) {
   toast("✓ " + n + "টা ছবি আপনার সার্ভারে সেভ হয়েছে");
 }
 { const _bk = Backup; Backup = function (V) { const r = _bk(V); if (ME && ME.role === "super") V.insertAdjacentHTML("beforeend", `<div class="card" style="margin-top:16px"><div class="card-b"><h3 style="margin:0 0 6px">Save all product photos to your server <small class="bn">সব ছবি নিজের সার্ভারে রাখুন</small></h3><p class="mu" style="margin:0 0 12px">Many product photos come from other shop websites. Press once: every photo is copied to your own hosting, so the shop keeps working even if those websites change. ছবিগুলো আপনার হোস্টিং এ কপি হয়ে থাকবে, অন্য সাইট ছবি সরালেও আপনার দোকানে ছবি থাকবে। ৫-১০ মিনিট লাগতে পারে, পেজ বন্ধ করবেন না।</p><button class="btn" onclick="savePhotos(this)">Save all photos now</button></div></div>`); return r } }
+
+/* ---------- Products: card list with one-tap options (works the same on phone and PC) ---------- */
+const PO_IC = { out: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M4 4l16 16"/>', in: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M8 12l3 3 5-6"/>', eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', eyeoff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/>', copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>', star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>', bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', tk: '<path d="M7 4h5a5 5 0 0 1 0 10H7M7 4v16M5 9h10"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>' };
+const poi = n => `<svg viewBox="0 0 24 24">${PO_IC[n]}</svg>`;
+const isOut = x => x.st === 0 || x.st === "0";
+async function pAct(id, act) {
+  await load("products", true); const f = findProd(id); if (!f) return toast("Product not found");
+  const x = f.x; let msg = "Saved ✓";
+  if (act === "out") { if (isOut(x)) { delete x.st; msg = "✓ আবার স্টকে আছে (In stock)" } else { x.st = 0; msg = "✓ স্টক আউট করা হয়েছে" } }
+  else if (act === "hide") { if (x.off) { delete x.off; msg = "✓ দোকানে দেখাচ্ছে" } else { x.off = 1; msg = "✓ দোকান থেকে লুকানো হয়েছে" } }
+  else if (act === "bs" || act === "fs" || act === "ft") { x[act] = x[act] ? 0 : 1; if (!x[act]) delete x[act] }
+  else if (act === "price") {
+    const p = prompt(`নতুন দাম (৳) — ${x.n}`, x.p || ""); if (p === null) return; const n = Math.round(+p); if (!(n > 0)) return toast("সঠিক দাম লিখুন");
+    const o = prompt("আগের দাম / কাটা দাম (৳) — না থাকলে খালি রাখুন", x.o || ""); if (o === null) return; const on = Math.round(+o);
+    x.p = n; if (on > n) x.o = on; else delete x.o; msg = "✓ দাম আপডেট হয়েছে";
+  }
+  else if (act === "copy") { const c = JSON.parse(JSON.stringify(x)); c.id = newId(); c.n = x.n + " (copy)"; c.off = 1; DB.products[f.k].splice(f.j + 1, 0, c); msg = "✓ কপি হয়েছে (লুকানো অবস্থায়)। Edit করে নাম/দাম বদলে Show চাপুন" }
+  else if (act === "del") { if (!confirm(`"${x.n}" একদম ডিলিট করবেন?\nDelete this product forever?`)) return; DB.products[f.k].splice(f.j, 1); msg = "✓ ডিলিট হয়েছে" }
+  if (await save("products")) { toast(msg); if ((location.hash || "").startsWith("#product/")) { if (act === "del") location.hash = "#products"; else route() } else if (window._pdraw) window._pdraw(); else route() }
+}
+function pOpts(x, big) {
+  const id = esc(x.id); const b = (a, ic, t, cls = "") => `<button type="button" class="po ${cls}" onclick="pAct('${id}','${a}')">${poi(ic)}<span>${t}</span></button>`;
+  return `<div class="pos${big ? " big" : ""}">` +
+    b("out", isOut(x) ? "in" : "out", isOut(x) ? "In stock করুন" : "Stock out", isOut(x) ? "g" : "o") +
+    b("price", "tk", "দাম") +
+    b("hide", x.off ? "eye" : "eyeoff", x.off ? "Show" : "Hide", x.off ? "g" : "") +
+    b("bs", "star", "Best seller", x.bs ? "on" : "") + b("fs", "bolt", "Flash sale", x.fs ? "on" : "") +
+    b("copy", "copy", "Copy") +
+    (big ? "" : `<a class="po" href="#product/${id}">${poi("edit")}<span>Edit</span></a>`) +
+    b("del", "trash", "Delete", "rd") + `</div>`;
+}
+Products = async function (V) {
+  title("Product Management"); await load("products", true); await load("categories");
+  let q = "", fc = "", fs = "", fb = "";
+  V.innerHTML = head("All products & catalogue", "Prices, stock, badges and photos · দাম, স্টক, ছবি", `<button class="btn w s" onclick="pullPhotos(this)" title="Copy online product photos to your own server">${ic("image")} Copy photos to server</button><a class="btn" href="#product/new">${ic("plus")} Add new product</a>`) +
+    `<div class="card"><div class="card-h"><div><h3 id="pcount">Products</h3><p>প্রতিটা প্রোডাক্টের নিচের বোতাম: Stock out, দাম, Hide, Best seller, Copy, Delete</p></div><div class="filters"><input id="pq" placeholder="Search name or brand"><select id="pc"><option value="">All categories</option>${cats().map(c => `<option value="${c.k}">${esc(c.name)}</option>`).join("")}</select><select id="ps"><option value="">All stock</option><option value="in">In stock</option><option value="low">Low stock (&lt;10)</option><option value="out">Out of stock</option></select><select id="pb"><option value="">All badges</option><option value="ft">Featured</option><option value="fs">Flash sale</option><option value="nw">New arrival</option><option value="bs">Best seller</option><option value="off">Hidden</option><option value="noprice">No price</option></select></div></div><div id="plist" class="plc"></div></div>`;
+  const draw = window._pdraw = () => {
+    const L = allProducts().filter(x => (!q || (x.n + " " + x.b).toLowerCase().includes(q)) && (!fc || x._k === fc) && (!fs || (fs === "in" ? !isOut(x) && (x.st === undefined || x.st === "" || x.st > 0) : fs === "low" ? (x.st !== undefined && x.st !== "" && +x.st > 0 && x.st < 10) : isOut(x))) && (!fb || (fb === "noprice" ? !x.p : x[fb])));
+    $("#pcount").textContent = `Product list (${L.length})`;
+    $("#plist").innerHTML = L.length ? L.slice(0, 400).map(x => `<div class="prw${x.off ? " hid" : ""}${isOut(x) ? " so" : ""}">
+      <a class="prw-ph" href="#product/${esc(x.id)}">${thumb(x)}</a>
+      <div class="prw-i"><a href="#product/${esc(x.id)}"><b>${esc(x.n)}</b></a><span class="mu sm">${esc(x.b || "")} · ${esc(catName(x._k))}</span>
+        <div class="prw-m">${x.p ? `<b class="prw-p">${tk(x.p)}</b>${x.o ? ` <s class="mu sm">${tk(x.o)}</s><span class="disc">-${disc(x)}%</span>` : ""}` : '<span class="tag r">No price · দাম নেই</span>'}
+        ${isOut(x) ? '<span class="tag r">Stock out</span>' : (x.st !== undefined && x.st !== "" ? `<span class="tag ${x.st < 10 ? "r" : "g"}">Stock ${x.st}</span>` : '<span class="tag g">In stock</span>')}${x.off ? '<span class="tag">Hidden · লুকানো</span>' : ""}${x.bs ? '<span class="tag g">Best seller</span>' : ""}${x.fs ? '<span class="tag r">Flash sale</span>' : ""}</div></div>
+      ${pOpts(x)}</div>`).join("") : '<div class="empty">No products match.</div>';
+  };
+  $("#pq").oninput = e => { q = e.target.value.toLowerCase().trim(); draw() }; $("#pc").onchange = e => { fc = e.target.value; draw() }; $("#ps").onchange = e => { fs = e.target.value; draw() }; $("#pb").onchange = e => { fb = e.target.value; draw() };
+  draw();
+};
+/* edit page: same quick options on top */
+{ const _pe = ProductEdit; ProductEdit = async function (V, id) { window._pdraw = null; await _pe(V, id); if (!id || id === "new") return; const f = findProd(id); if (!f) return; const form = $("#pf"); if (form) form.insertAdjacentHTML("beforebegin", `<div class="card card-b" style="margin-bottom:14px"><div class="lbl" style="margin-bottom:8px">Quick options · দ্রুত অপশন ${isOut(f.x) ? '<span class="tag r">Stock out</span>' : ""}${f.x.off ? '<span class="tag">Hidden</span>' : ""}</div>${pOpts(f.x, 1)}</div>`) } }

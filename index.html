@@ -861,7 +861,7 @@ body.sec-on .sec-show .sh{justify-content:flex-end}
 }
 input,select,textarea,button{font-family:inherit}
 html,body{overflow-x:clip;max-width:100%}
-#cat-toy,#offers,#cat-litter,#cat-accessories,#dog,#bird-small,#brands,#about,#contact,footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
+#cat-toy,#offers,#cat-litter,#cat-accessories,#bird-small,#brands,#about,#contact,footer{content-visibility:auto;contain-intrinsic-size:auto 700px}
 .areas{margin:18px 0;background:#fff;border:1px solid #eee4f7;border-radius:16px;padding:16px 18px}.areas h4{margin:0 0 6px;font-size:16px;color:var(--pu);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.areas h4 small{font-weight:500;color:#7a6a88;font-size:12.5px;font-family:"Hind Siliguri",sans-serif}.areas h4 .ic{color:#e8418d}.areas p{margin:0 0 10px;color:#5b5068;font-size:13.5px;line-height:1.6}.ar-l{display:flex;flex-wrap:wrap;gap:6px}.ar-l span{background:#f6efff;color:#4a0e7a;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:500}
 .dko{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;background:#fff8e6;border:1px solid #ffcd6b;color:#4a0e7a;border-radius:12px;padding:9px 14px;margin:0 0 14px;font-size:13px;line-height:1.35}.dko .ic{color:#e8418d;width:17px;height:17px}.dko b{font-weight:700}.dko span{color:#6b5a78;font-size:12.5px}.hs-t .dko{margin:10px 0 12px;display:inline-flex}
 .hs-t,.hs>*{min-width:0}.tabbar a{-webkit-tap-highlight-color:transparent}.tabbar a:focus:not(:focus-visible),nav.mn a:focus:not(:focus-visible),.appcats a:focus:not(:focus-visible){outline:none}
@@ -1103,6 +1103,8 @@ html,body{overflow-x:clip;max-width:100%}
 <div class="tabs"><button class="on" data-k="dry">Dry Food</button><button data-k="wet">Wet Pouch</button><button data-k="can">Canned</button><button data-k="treat">Creamy Treats</button><button data-k="dtreat">Dry Treats</button></div>
 <div class="grid lim" data-cat="dry"></div></div></section>
 
+<section id="dog"><div class="wrap"><div class="sh"><h3>Dog Food <small>Food, treats &amp; care for dogs</small></h3><a class="va" href="#dog" onclick="return va(this)">View All →</a></div><div class="grid" data-cat="dog"></div></div></section>
+
 <section id="home-service"><div class="wrap">
   <div class="hs">
     <div class="hs-t">
@@ -1136,7 +1138,6 @@ html,body{overflow-x:clip;max-width:100%}
 
 <section id="cat-accessories"><div class="wrap"><div class="sh"><h3>Cat Accessories</h3><a class="va" href="#cat-accessories" onclick="return va(this)">View All →</a></div><div class="grid" data-cat="acc"></div></div></section>
 
-<section id="dog"><div class="wrap"><div class="sh"><h3>Dog Food &amp; Accessories</h3><a class="va" href="#dog" onclick="return va(this)">View All →</a></div><div class="grid" data-cat="dog"></div></div></section>
 
 <section id="bird-small"><div class="wrap"><div class="sh"><h3>Bird, Rabbit &amp; Small Pets</h3><a class="va" href="#bird-small" onclick="return va(this)">View All →</a></div><div class="grid" data-cat="small"></div></div></section>
 
@@ -1637,7 +1638,7 @@ function applyProducts(prods,cats){
    if(!g&&c.on!==0&&(P[c.k]||[]).length){document.getElementById("brands").insertAdjacentHTML("beforebegin",`<section id="c-${esc(c.k)}"><div class="wrap"><div class="sh"><h3>${esc(c.name)}</h3><a class="va" href="#c-${esc(c.k)}" onclick="return va(this)">View All →</a></div><div class="grid" data-cat="${esc(c.k)}"></div></div></section>`);g=document.querySelector(`.grid[data-cat="${CSS.escape(c.k)}"]`)}
    if(!g)return;const sec=g.closest("section");if(c.on===0||!(P[c.k]||[]).length){sec.hidden=true;return}sec.hidden=false;const h=sec.querySelector(".sh h3");if(h&&c.name)h.firstChild.textContent=c.name})}
  document.querySelectorAll(".grid[data-cat]").forEach(fillGrid);tabCounts();revealNew(document)}
-function applyCollections(cols){document.querySelectorAll("section[data-col]").forEach(s=>s.remove());let after=document.getElementById("cat-food");
+function applyCollections(cols){document.querySelectorAll("section[data-col]").forEach(s=>s.remove());let after=document.getElementById("dog")||document.getElementById("cat-food");
  (Array.isArray(cols)?cols:[]).filter(c=>c.on!==0).forEach((c,n)=>{const items=(c.ids||[]).filter(id=>all[id]).map(id=>[id,all[id]]);if(!items.length)return;
   after.insertAdjacentHTML("afterend",secGrid("col-"+(c.slug||n),c.name||"Collection",items));after=after.nextElementSibling;after.dataset.col=1;revealNew(after)})}
 function applyReviews(R){R=(Array.isArray(R)?R:[]).filter(r=>r.on!==0&&r.text);const box=document.querySelector("#about .rv");if(!box||!R.length)return;

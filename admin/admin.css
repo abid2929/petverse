@@ -266,3 +266,20 @@ html,body{overflow-x:clip;max-width:100%}
 @media(min-width:761px){.tnav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px!important}.tn{justify-content:center;min-width:0}.tn span{min-width:0}.tn b,.tn small{overflow:hidden;text-overflow:ellipsis}.tn svg{display:block!important}}
 @media(min-width:1100px){.tnav{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1099px){.tnav{grid-template-columns:repeat(5,minmax(0,1fr))}.tn svg{display:none!important}}
+/* product list v4: cards + one-tap options (phone friendly) */
+.plc{display:flex;flex-direction:column}
+.prw{display:grid;grid-template-columns:72px 1fr;gap:6px 14px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:start}
+.prw:last-child{border-bottom:0}.prw.hid{background:#faf8fc}.prw.hid .prw-ph,.prw.so .prw-ph{opacity:.55}
+.prw-ph img,.prw-ph .th{width:72px!important;height:72px!important;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.prw-i{min-width:0;display:flex;flex-direction:column;gap:3px}.prw-i a{color:var(--ink);text-decoration:none}.prw-i b{font-size:14.5px;line-height:1.3}
+.prw-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}.prw-p{color:var(--ac);font-size:16px}
+.pos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.po{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 11px;font:600 12.5px Poppins,sans-serif;cursor:pointer;text-decoration:none;line-height:1}
+.po svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.po:hover{border-color:#c9b6e4;background:#faf6ff}
+.po.o{background:#fff4ec;border-color:#ffd2b5;color:#c2410c}.po.g{background:#ecfdf3;border-color:#b7ebc9;color:#15803d}
+.po.on{background:#4a0e7a;border-color:#4a0e7a;color:#fff}.po.rd{color:#dc2626;border-color:#fecaca;background:#fff5f5}
+.pos.big .po{padding:10px 14px;font-size:13.5px}
+@media(max-width:760px){.prw{grid-template-columns:60px 1fr;padding:12px}.prw-ph img,.prw-ph .th{width:60px!important;height:60px!important}
+ .pos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.po{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;font-size:11px;text-align:center}.po svg{width:18px;height:18px}
+ .pos.big{grid-template-columns:repeat(4,1fr)}}
