@@ -190,6 +190,70 @@ function sf(string $path, ?array $post = null): array {
   $j = json_decode($r['body'], true);
   return is_array($j) ? $j : ['error' => 'Courier did not answer (' . ($r['code'] ?: $r['err']) . ')'];
 }
+/* Pathao Courier (merchant API) */
+function pt_token(): array {
+  $s = pv_read('secrets'); $base = rtrim((string)($s['pt_base'] ?? '') ?: 'https://api-hermes.pathao.com', '/');
+  foreach (['pt_id', 'pt_secret', 'pt_user', 'pt_pass', 'pt_store'] as $k) if (empty($s[$k])) return ['error' => 'Add all Pathao details in Settings > Courier.'];
+  $c = pv_read('pt_cache');
+  if (!empty($c['tok']) && ($c['exp'] ?? 0) > time() + 120 && ($c['u'] ?? '') === $s['pt_user']) return ['tok' => $c['tok'], 'base' => $base, 's' => $s];
+  $r = pv_http($base . '/aladdin/api/v1/issue-token', ['headers' => ['Content-Type: application/json', 'Accept: application/json'], 'post' => json_encode(['client_id' => $s['pt_id'], 'client_secret' => $s['pt_secret'], 'username' => $s['pt_user'], 'password' => $s['pt_pass'], 'grant_type' => 'password']), 'timeout' => 20]);
+  $j = json_decode($r['body'], true);
+  if (empty($j['access_token'])) return ['error' => 'Pathao login failed: ' . ($j['message'] ?? ($r['err'] ?: 'HTTP ' . $r['code']))];
+  pv_write('pt_cache', ['tok' => $j['access_token'], 'exp' => time() + (int)($j['expires_in'] ?? 3600), 'u' => $s['pt_user']]);
+  return ['tok' => $j['access_token'], 'base' => $base, 's' => $s];
+}
+function pt(string $path, ?array $post = null): array {
+  $t = pt_token(); if (isset($t['error'])) return $t;
+  $r = pv_http($t['base'] . $path, ['headers' => ['Authorization: Bearer ' . $t['tok'], 'Content-Type: application/json', 'Accept: application/json'], 'post' => $post ? json_encode($post) : null, 'timeout' => 20]);
+  $j = json_decode($r['body'], true);
+  return is_array($j) ? $j : ['error' => 'Pathao did not answer (' . ($r['code'] ?: $r['err']) . ')'];
+}
+if ($a === 'courier_test') {
+  need('courier'); $by = (string)(body()['by'] ?? 'steadfast');
+  if ($by === 'pathao') { $t = pt_token(); out(isset($t['error']) ? ['error' => $t['error']] : ['ok' => 1, 'msg' => 'Pathao connected ✓']); }
+  $r = sf('/get_balance'); out(isset($r['current_balance']) ? ['ok' => 1, 'msg' => 'Steadfast connected ✓ Balance ৳' . $r['current_balance']] : ['error' => $r['error'] ?? ($r['message'] ?? 'Could not connect')]);
+}
+if ($a === 'courier_send' && (body()['by'] ?? '') === 'pathao') {
+  need('courier'); $no = (string)(body()['no'] ?? ''); $ord = null;
+  foreach (pv_read('orders') as $o) if ($o['no'] === $no) $ord = $o;
+  if (!$ord) out(['error' => 'Order not found'], 404);
+  if (!empty($ord['courier']['cid'])) out(['error' => 'Already sent to courier.'], 400);
+  $s = pv_read('secrets'); $qty = 0; foreach ($ord['items'] as $i) $qty += (int)$i['q'];
+  $p = ['store_id' => (int)($s['pt_store'] ?? 0), 'merchant_order_id' => $ord['no'], 'recipient_name' => $ord['name'], 'recipient_phone' => $ord['phone'], 'recipient_address' => $ord['address'],
+    'delivery_type' => 48, 'item_type' => 2, 'item_quantity' => max(1, $qty), 'item_weight' => 0.5, 'amount_to_collect' => !empty($ord['paid']) ? 0 : (int)$ord['total'], 'special_instruction' => (string)($ord['note'] ?? ''),
+    'item_description' => mb_substr(implode(', ', array_map(fn($i) => $i['n'] . ' x' . $i['q'], $ord['items'])), 0, 250)];
+  if (!empty($s['pt_city'])) $p['recipient_city'] = (int)$s['pt_city'];
+  if (!empty($s['pt_zone'])) $p['recipient_zone'] = (int)$s['pt_zone'];
+  $r = pt('/aladdin/api/v1/orders', $p); $c = $r['data'] ?? null;
+  if (!$c || empty($c['consignment_id'])) { $m = $r['error'] ?? ($r['message'] ?? 'Pathao error'); if (!empty($r['errors'])) $m .= ': ' . implode(' ', array_map(fn($e) => is_array($e) ? implode(' ', $e) : (string)$e, (array)$r['errors'])); out(['error' => $m], 400); }
+  pv_update('orders', function ($os) use ($no, $c) { foreach ($os as &$o) if ($o['no'] === $no) { $o['courier'] = ['by' => 'pathao', 'cid' => $c['consignment_id'], 'code' => $c['consignment_id'], 'st' => $c['order_status'] ?? 'Pending', 't' => time()]; if ($o['status'] === 'pending' || $o['status'] === 'processing') $o['status'] = 'shipped'; } return $os; });
+  audit("sent $no to Pathao"); out(['ok' => 1, 'courier' => ['tracking_code' => $c['consignment_id']]]);
+}
+if ($a === 'courier_status' && ($cby = (function () { $no = (string)(body()['no'] ?? ''); foreach (pv_read('orders') as $o) if ($o['no'] === $no) return $o['courier']['by'] ?? ''; return ''; })()) === 'pathao') {
+  need('courier'); $no = (string)(body()['no'] ?? ''); $cid = '';
+  foreach (pv_read('orders') as $o) if ($o['no'] === $no) $cid = $o['courier']['cid'] ?? '';
+  $r = pt('/aladdin/api/v1/orders/' . rawurlencode($cid) . '/info'); $st = $r['data']['order_status'] ?? null;
+  if (!$st) out(['error' => $r['error'] ?? ($r['message'] ?? 'No status yet')], 400);
+  pv_update('orders', function ($os) use ($no, $st) { foreach ($os as &$o) if ($o['no'] === $no) { $o['courier']['st'] = $st; $l = strtolower($st); if ($l === 'delivered') $o['status'] = 'delivered'; if (str_contains($l, 'return')) $o['status'] = 'returned'; } return $os; });
+  out(['ok' => 1, 'status' => $st]);
+}
+if ($a === 'push_key') { $P = pv_push_keys(); out(['key' => $P['pub'] ?? '']); }
+if ($a === 'push_sub') {
+  $sub = body()['sub'] ?? null; $ep = (string)($sub['endpoint'] ?? '');
+  if (!preg_match('~^https://~', $ep)) out(['error' => 'Bad subscription'], 400);
+  $u = me()['u'];
+  pv_update('push', function ($P) use ($ep, $u) { $P['subs'] = array_values(array_filter($P['subs'] ?? [], fn($x) => ($x['endpoint'] ?? '') !== $ep)); $P['subs'][] = ['endpoint' => $ep, 'u' => $u, 't' => time()]; $P['subs'] = array_slice($P['subs'], -20); return $P; });
+  out(['ok' => 1]);
+}
+if ($a === 'push_test') { pv_push_all(); out(['ok' => 1]); }
+if ($a === 'push_last') {   // what the phone notification shows
+  $o = can('orders') ? (pv_read('orders')[0] ?? null) : null; $k = can('bookings') ? (pv_read('bookings')[0] ?? null) : null;
+  if ($k && (!$o || $k['t'] > $o['t'])) out(['title' => '📅 নতুন বুকিং ' . $k['no'], 'body' => $k['service'] . ' · ' . $k['name'] . ' ' . $k['phone'], 'url' => './#bookings', 'tag' => $k['no']]);
+  if ($o) { $i = $o['items'][0] ?? []; $n = count($o['items']); $all = pv_all_products(); $x = $all[$i['id'] ?? ''] ?? [];
+    out(['title' => '🛒 নতুন অর্ডার ' . $o['no'] . ' · ৳' . $o['total'], 'body' => ($i['n'] ?? '') . ($n > 1 ? ' + আরো ' . ($n - 1) . 'টি' : '') . "\n" . $o['name'] . ' · ' . $o['phone'], 'image' => pv_img_url((string)($x['i'] ?? ($i['i'] ?? '')), (string)($x['r'] ?? '')), 'url' => './#orders', 'tag' => $o['no']]); }
+  out(['title' => 'PetVerse', 'body' => 'নতুন আপডেট আছে', 'url' => './']);
+}
+if ($a === 'tg_test') { need('settings'); out(pv_tg("✅ PetVerse: টেলিগ্রাম নোটিফিকেশন চালু আছে। নতুন অর্ডার আর বুকিং এখানে আসবে।")); }
 if ($a === 'courier_send') {
   need('courier'); $no = (string)(body()['no'] ?? ''); $ord = null;
   foreach (pv_read('orders') as $o) if ($o['no'] === $no) $ord = $o;
@@ -220,8 +284,8 @@ if ($a === 'stats') {
 }
 
 /* secrets: tokens and keys, never sent back in full */
-const SECRET_KEYS = ['capi_token', 'capi_test', 'sf_key', 'sf_secret', 'sf_base', 'sms_url', 'sms_admin', 'sms_on_order', 'sms_on_status', 'gemini_key'];
-const SECRET_HIDDEN = ['capi_token', 'sf_secret', 'gemini_key', 'sms_url'];
+const SECRET_KEYS = ['capi_token', 'capi_test', 'sf_key', 'sf_secret', 'sf_base', 'pt_id', 'pt_secret', 'pt_user', 'pt_pass', 'pt_store', 'pt_base', 'pt_city', 'pt_zone', 'tg_token', 'tg_chat', 'sms_url', 'sms_admin', 'sms_on_order', 'sms_on_status', 'gemini_key'];
+const SECRET_HIDDEN = ['capi_token', 'sf_secret', 'gemini_key', 'sms_url', 'pt_secret', 'pt_pass', 'tg_token'];
 if ($a === 'secrets_get') {
   need('settings'); $s = pv_read('secrets'); $o = [];
   foreach (SECRET_KEYS as $k) $o[$k] = in_array($k, SECRET_HIDDEN, true) ? (empty($s[$k]) ? '' : '__set__') : ($s[$k] ?? '');

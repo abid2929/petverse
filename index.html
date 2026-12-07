@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="PetVerse">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://petversebd.com/"><meta property="og:url" content="https://petversebd.com/">
-<script>window.NL=i=>/^p\/(?!up-)/.test(i||"")&&!window.PV_LOC</script>
+<script>window.NL=i=>/^p\/(?!up-)/.test(i||"")</script>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="icon" type="image/png" sizes="96x96" href="img/icon-96.png">
@@ -898,11 +898,61 @@ header.top,nav.mn{animation-name:pvDownT}
 #slider>.slide:first-child.on .pi.m{animation-name:zinT}
 #slider>.slide:first-child.on :is(.pi.l,.pi.r,h1,h2,.pill,.go){animation-name:upT}
 
+
+/* featured booking band */
+.feat3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;margin:0 0 22px}
+.ft{position:relative;overflow:hidden;border-radius:22px;padding:22px;color:#fff;display:grid;gap:12px;align-content:start;box-shadow:0 18px 40px -18px rgba(60,10,100,.55);transition:transform .25s,box-shadow .25s;isolation:isolate}
+.ft:hover{transform:translateY(-4px);box-shadow:0 24px 48px -18px rgba(60,10,100,.65)}
+.ft::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12);z-index:-1}
+.ft1{background:linear-gradient(135deg,#5b0f91,#a0158f)}.ft2{background:linear-gradient(135deg,#0f8a5f,#13b07a)}.ft3{background:linear-gradient(135deg,#d6337a,#f26b4f)}
+.fti{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.fti svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ftt{display:grid;gap:4px}.ftt em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:rgba(255,255,255,.2);justify-self:start;padding:3px 9px;border-radius:20px}
+.ftt b{font-size:22px;line-height:1.2}.ftt small{font-size:13.5px;opacity:.92;line-height:1.5}
+.ftb{justify-self:start;background:#fff;color:#2a1145;font-weight:800;font-size:14px;padding:10px 16px;border-radius:12px;margin-top:4px}
+.ft2 .ftb{color:#0b6b49}.ft3 .ftb{color:#b8285f}
+@media (max-width:900px){.feat3{grid-template-columns:1fr 1fr}.ft1{grid-column:1/-1}}
+@media (max-width:560px){.feat3{grid-template-columns:1fr;gap:12px}.ft1{grid-column:auto}.ft{padding:18px;grid-template-columns:auto 1fr;column-gap:14px}.fti{grid-row:span 2;width:46px;height:46px}.ftt b{font-size:19px}.ftb{grid-column:2;padding:9px 14px;font-size:13px}}
+/* contact icons */
+.ctc i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* footer logo horizontal */
+footer .flg{display:flex;align-items:center;gap:12px;margin-bottom:12px}footer .flg img.m{width:58px;height:auto;margin:0}footer .flg img.w{width:auto;height:30px;margin:0;display:block}footer .flg small{display:block;font-size:11px;color:var(--mg,#8a2a8f);font-style:italic;margin-top:3px}
+/* payment badges */
+.pay{gap:8px}.pay span{display:inline-flex!important;flex-direction:row!important;white-space:nowrap;align-items:center;gap:6px;color:#fff!important;padding:7px 12px;border-radius:10px;font-size:12.5px;letter-spacing:.2px;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.pay span svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pay .pb{background:#e2136e}.pay .pn{background:linear-gradient(135deg,#ec1c24,#f7941d)}.pay .pr{background:#8c3494}.pay .pc{background:#0f8a5f}
+.ofb{background:linear-gradient(90deg,#ffb703,#ff7a3d,#ff4d8d);color:#2a0a3d;text-align:center;font-weight:700;font-size:13.5px;padding:8px 14px;line-height:1.35}
+.ofb b{background:#2a0a3d;color:#ffd166;padding:2px 9px;border-radius:20px;margin:0 4px;white-space:nowrap}
+.ofb.off{background:linear-gradient(90deg,#f3e9ff,#ffe8f1);color:#4a0e7a;font-weight:600}.ofb.off b{background:#5b0f91;color:#fff}
+.tot.dc span:last-child{color:#0f8a5f;font-weight:700}
+@media (max-width:760px){.ofb{font-size:12.5px;padding:7px 10px}}
+
+/* booking: premium service + time pickers */
+.vh{position:absolute!important;opacity:0;pointer-events:none;width:1px;height:1px}
+.bkq{display:grid;gap:10px;margin:6px 0 4px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#faf5ff,#fff4fa);border:1.5px solid #e6d4fb;box-shadow:0 10px 26px -18px rgba(91,15,145,.5)}
+.bkl{display:flex;align-items:center;gap:9px;font-size:15.5px;color:#2a1145}.bkl em{font-style:normal;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#5b0f91,#a0158f);color:#fff;display:grid;place-items:center;font-size:13px}.bkl small{font-weight:500;color:var(--mu);font-size:12.5px;margin-left:auto}
+.bchs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bch{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border-radius:14px;border:1.5px solid #ece4f6;background:#fff;font:inherit;font-size:12.5px;font-weight:600;color:#3b2a55;cursor:pointer;transition:.18s;text-align:center;line-height:1.25}
+.bch i{font-style:normal;font-size:22px;width:42px;height:42px;border-radius:12px;background:#f5efff;display:grid;place-items:center}
+.bch:hover{border-color:#c9a8f2}.bch.on{border-color:transparent;background:linear-gradient(135deg,#5b0f91,#a0158f);color:#fff;box-shadow:0 10px 22px -10px rgba(91,15,145,.7);transform:translateY(-1px)}.bch.on i{background:rgba(255,255,255,.2)}
+.tslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ts{display:grid;justify-items:center;gap:2px;padding:12px 6px;border-radius:14px;border:1.5px solid #ece4f6;background:#fff;font:inherit;cursor:pointer;color:#3b2a55;transition:.18s}
+.ts i{font-style:normal;font-size:20px}.ts b{font-size:14px;color:#2a1145}.ts.on b{color:#fff}.ts small{font-size:11.5px;color:var(--mu)}
+.ts.on{border-color:transparent;background:linear-gradient(135deg,#0f8a5f,#13b07a);color:#fff;box-shadow:0 10px 22px -10px rgba(15,138,95,.7)}.ts.on small{color:#e6fff4}
+.bkgo{justify-content:center;width:100%;padding:15px;font-size:16px;background:linear-gradient(135deg,#5b0f91,#a0158f)!important;box-shadow:0 14px 30px -14px rgba(91,15,145,.8)}
+@media (max-width:760px){.bchs{grid-template-columns:repeat(3,1fr)}.bch{font-size:11.5px;padding:10px 4px}.bch i{width:38px;height:38px;font-size:20px}.bkq{padding:13px}}
+.bk-ok{text-align:center;padding:10px}.bk-ok .ck{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,#0f8a5f,#13b07a);color:#fff;display:grid;place-items:center;font-size:32px}
+
+/* product / shop opens like a new page */
+#shopv.pg-in{animation:pgIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pgIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.pd-bk{display:inline-flex;align-items:center;gap:6px;margin:14px 0 4px;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13.5px;color:#3d0a68;box-shadow:var(--sh);cursor:pointer;font-family:inherit}
+@media (prefers-reduced-motion:reduce){#shopv.pg-in{animation:none}}
 </style>
 <script>function pf(el){const r=el.dataset.r;if(r){el.removeAttribute("data-r");el.src=r}else el.style.visibility="hidden"}</script>
 </head>
 <body>
-
+<div class="ofb" id="ofb" hidden></div>
 <header class="top"><div class="wrap">
   <div class="hd">
     <a class="logo" href="#"><img class="m" src="img/logo-mark.webp" alt="PetVerse logo" width="54" height="51"><div><img class="w" src="img/logo-word.webp" alt="PetVerse" width="101" height="30"><small>Caring for Every Paw, Every Need!</small></div></a>
@@ -1015,6 +1065,17 @@ header.top,nav.mn{animation-name:pvDownT}
   </div>
 </div>
 
+<section id="services"><div class="wrap">
+  <div class="sh"><h3>Medical &amp; Vet Support <small>Our services</small></h3><a class="va" href="tel:01880972500">Call 01880972500 →</a></div>
+  <div class="feat3">
+    <a class="ft ft1" href="#booking" onclick="pick('Home Service')"><span class="fti"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M9.5 15.5h5"/></svg></span><span class="ftt"><em>Most booked</em><b>Home Service</b><small>Our vet team comes to your home anywhere in Dhaka. No stress for your pet.</small></span><span class="ftb">Book home visit →</span></a>
+    <a class="ft ft2" href="#booking" onclick="pick('Assistant Vet')"><span class="fti"><svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span><span class="ftt"><em>Sick pet?</em><b>Treatment</b><small>Vaccine, injection, deworming, dressing and tests by our assistant vet team.</small></span><span class="ftb">Get treatment →</span></a>
+    <a class="ft ft3" href="#booking"><span class="fti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><span class="ftt"><em>Fast reply</em><b>Book Appointment</b><small>Pick a service and time. We call back to confirm within minutes.</small></span><span class="ftb">Book now →</span></a>
+  </div>
+  <div class="svcs" id="svcs"></div>
+  <div class="svc-cta"><div><h4>Call us for anything your pet needs</h4><p>Vaccination, grooming, tests or medicine delivery: one call does it all.</p></div><a class="btn w" href="tel:01880972500">✆ 01880972500</a></div>
+</div></section>
+
 <section id="shop-by-pet"><div class="wrap">
   <div class="sh"><h3>Shop by Pet</h3></div>
   <div class="pets" id="pets"></div>
@@ -1023,12 +1084,6 @@ header.top,nav.mn{animation-name:pvDownT}
 <section id="cat-food"><div class="wrap"><div class="sh"><h3>Cat Food <small>Bashundhara R/A Branch</small></h3><a class="va" href="#cat-food" onclick="return va(this)">View All →</a></div>
 <div class="tabs"><button class="on" data-k="dry">Dry Food</button><button data-k="wet">Wet Pouch</button><button data-k="can">Canned</button><button data-k="treat">Creamy Treats</button><button data-k="dtreat">Dry Treats</button></div>
 <div class="grid lim" data-cat="dry"></div></div></section>
-
-<section id="services"><div class="wrap">
-  <div class="sh"><h3>Medical &amp; Vet Support <small>Our services</small></h3><a class="va" href="tel:01880972500">Call 01880972500 →</a></div>
-  <div class="svcs" id="svcs"></div>
-  <div class="svc-cta"><div><h4>Call us for anything your pet needs</h4><p>Vaccination, grooming, tests or medicine delivery: one call does it all.</p></div><a class="btn w" href="tel:01880972500">✆ 01880972500</a></div>
-</div></section>
 
 <section id="home-service"><div class="wrap">
   <div class="hs">
@@ -1078,13 +1133,13 @@ header.top,nav.mn{animation-name:pvDownT}
   <div class="bk">
     <form class="bkf" id="bkf" onsubmit="return book(this)">
       <div class="row"><label>Your name<input name="name" required placeholder="e.g. Rahim"></label><label>Phone number<input name="phone" required type="tel" inputmode="tel" pattern="[0-9+ ]{11,15}" placeholder="01XXXXXXXXX"></label></div>
-      <div class="row"><label>Pet<select name="pet"><option>Cat</option><option>Dog</option><option>Bird</option><option>Rabbit</option><option>Small pet</option></select></label><label>Service<select name="service">
-        <option>Vaccination</option><option>Grooming</option><option>Deworming</option><option>Assistant Vet Support</option><option>Injection (as per doctor’s prescription)</option><option>Blood Test &amp; FPV/FIP Test</option><option>Medicated Bathing</option><option>Nail Cutting</option><option>Ear Cleaning</option><option>Pet Food &amp; Accessories</option><option>Pet Medicine Delivery</option></select></label></div>
-      <div class="row"><label>Date<input name="date" type="date" required></label><label>Time<select name="time"><option>Morning (9am - 12pm)</option><option>Afternoon (12pm - 4pm)</option><option>Evening (4pm - 8pm)</option></select></label></div>
+      <div class="row"><label>Pet<select name="pet"><option>Cat</option><option>Dog</option><option>Bird</option><option>Rabbit</option><option>Small pet</option></select></label><label>Date<input name="date" type="date" required></label></div>
+      <div class="bkq"><b class="bkl"><em>1</em>Choose a service <small>সার্ভিস বেছে নিন</small></b><select name="service" class="vh" tabindex="-1" aria-hidden="true"><option>Home Service</option><option>Assistant Vet Support</option><option>Vaccination</option><option>Grooming</option><option>Deworming</option><option>Injection (as per doctor’s prescription)</option><option>Blood Test &amp; FPV/FIP Test</option><option>Medicated Bathing</option><option>Nail Cutting</option><option>Ear Cleaning</option><option>Pet Food &amp; Accessories</option><option>Pet Medicine Delivery</option></select><div class="bchs" id="bchs"><button type="button" class="bch on" data-v="Home Service"><i>🏠</i><span>Home Service</span></button><button type="button" class="bch" data-v="Assistant Vet Support"><i>🩺</i><span>Assistant Vet Support</span></button><button type="button" class="bch" data-v="Vaccination"><i>💉</i><span>Vaccination</span></button><button type="button" class="bch" data-v="Grooming"><i>✂️</i><span>Grooming</span></button><button type="button" class="bch" data-v="Deworming"><i>💊</i><span>Deworming</span></button><button type="button" class="bch" data-v="Injection (as per doctor’s prescription)"><i>💉</i><span>Injection</span></button><button type="button" class="bch" data-v="Blood Test &amp; FPV/FIP Test"><i>🩸</i><span>Blood Test &amp; FPV/FIP Test</span></button><button type="button" class="bch" data-v="Medicated Bathing"><i>🧴</i><span>Medicated Bathing</span></button><button type="button" class="bch" data-v="Nail Cutting"><i>💅</i><span>Nail Cutting</span></button><button type="button" class="bch" data-v="Ear Cleaning"><i>👂</i><span>Ear Cleaning</span></button><button type="button" class="bch" data-v="Pet Food &amp; Accessories"><i>🍽️</i><span>Pet Food &amp; Accessories</span></button><button type="button" class="bch" data-v="Pet Medicine Delivery"><i>🚚</i><span>Pet Medicine Delivery</span></button></div></div>
+      <div class="bkq"><b class="bkl"><em>2</em>Pick a time <small>সময় বেছে নিন</small></b><select name="time" class="vh" tabindex="-1" aria-hidden="true"><option>Morning (9am - 12pm)</option><option>Afternoon (12pm - 4pm)</option><option>Evening (4pm - 8pm)</option></select><div class="tslots" id="tslots"><button type="button" class="ts on" data-v="Morning (9am - 12pm)"><i>🌅</i><b>Morning</b><small>9am – 12pm</small></button><button type="button" class="ts" data-v="Afternoon (12pm - 4pm)"><i>☀️</i><b>Afternoon</b><small>12pm – 4pm</small></button><button type="button" class="ts" data-v="Evening (4pm - 8pm)"><i>🌙</i><b>Evening</b><small>4pm – 8pm</small></button></div></div>
       <label>Area / address<input name="area" required placeholder="e.g. Mirpur 10, Dhaka"></label>
       <label>Problem or note (optional)<textarea name="note" rows="3" placeholder="Pet age, breed, what is wrong..."></textarea></label>
-      <button class="btn g">Send booking on WhatsApp</button>
-      <small class="fine">Booking is sent to PetVerse on WhatsApp. We confirm the time and fee by phone.</small>
+      <button class="btn bkgo">Confirm Booking →</button>
+      <small class="fine">🔒 Your booking comes straight to PetVerse. We call you to confirm the time and fee.</small>
     </form>
     <aside class="bk-side">
       <img src="img/logo-mark.webp" alt="" width="96" height="96" style="background:#fff;padding:6px;object-fit:contain">
@@ -1113,10 +1168,10 @@ header.top,nav.mn{animation-name:pvDownT}
 <section id="contact"><div class="wrap">
   <div class="sh"><h3>Contact Us</h3></div>
   <div class="cts">
-    <a class="ctc" href="tel:01880972500"><i style="background:var(--pu2)">✆</i><b>Call us</b><span>01880972500</span></a>
-    <a class="ctc" href="https://wa.me/8801880972500" target="_blank" rel="noopener"><i style="background:#25d366">💬</i><b>WhatsApp</b><span>01880972500</span></a>
-    <a class="ctc" href="#" data-ph="email"><i style="background:var(--pk)">✉</i><b>Email</b><span>info@petverse.example</span></a>
-    <a class="ctc" href="#" data-ph="address"><i style="background:var(--gr)">📍</i><b>Visit</b><span>Shop address, Dhaka</span></a>
+    <a class="ctc" href="tel:01880972500"><i style="background:var(--pu2)"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><b>Call us</b><span>01880972500</span></a>
+    <a class="ctc" href="https://wa.me/8801880972500" target="_blank" rel="noopener"><i style="background:#25d366"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 10.5c.5 1.6 1.9 3 3.5 3.5l1-1 1.8.8-.3 1.4c-2.8.3-6.5-3.4-6.2-6.2l1.4-.3.8 1.8z"/></svg></i><b>WhatsApp</b><span>01880972500</span></a>
+    <a class="ctc" href="#" data-ph="email"><i style="background:var(--pk)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><b>Email</b><span>info@petverse.example</span></a>
+    <a class="ctc" href="#" data-ph="address"><i style="background:var(--gr)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><b>Visit</b><span>Shop address, Dhaka</span></a>
   </div>
   <form class="msg" onsubmit="return sendMsg(this)"><input name="name" required placeholder="Your name"><input name="phone" required type="tel" placeholder="Phone number"><input name="msg" required placeholder="Your message or order number"><button class="btn">Send</button></form>
 </div></section>
@@ -1156,7 +1211,7 @@ header.top,nav.mn{animation-name:pvDownT}
 
 <footer><div class="wrap">
   <div class="fg">
-    <div class="fl"><img src="img/logo-full.webp" alt="PetVerse: Caring for Every Paw, Every Need!" width="170" height="234" loading="lazy"><p>PetVerse is an online pet shop and pet care service in Bangladesh. We sell food, litter, toys and accessories for cats, dogs, birds and small pets, and offer vaccination, grooming, deworming, tests, assistant vet support and pet medicine delivery.</p></div>
+    <div class="fl"><div class="flg"><img class="m" src="img/logo-mark.webp" alt="PetVerse logo" width="58" height="55" loading="lazy"><div><img class="w" src="img/logo-word.webp" alt="PetVerse" width="101" height="30" loading="lazy"><small>Caring for Every Paw, Every Need!</small></div></div><p>PetVerse is an online pet shop and pet care service in Bangladesh. We sell food, litter, toys and accessories for cats, dogs, birds and small pets, and offer vaccination, grooming, deworming, tests, assistant vet support and pet medicine delivery.</p></div>
     <div><h4 class="fh">Categories</h4><ul><li><a href="#cat-food">Cat Food</a></li><li><a href="#cat-toy">Cat Toy</a></li><li><a href="#cat-litter">Cat Litter</a></li><li><a href="#cat-accessories">Cat Accessories</a></li><li><a href="#dog">Dog Food &amp; Accessories</a></li><li><a href="#bird-small">Bird &amp; Small Pets</a></li><li><a href="#services">Pet Pharmacy</a></li></ul></div>
     <div><h4 class="fh">Quick Links</h4><ul><li><a href="#">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#contact">Contact Us</a></li><li><a href="#services">Our Services</a></li><li><a href="#" onclick="toast('Privacy policy page coming soon');return false">Privacy Policy</a></li><li><a href="#" onclick="toast('Terms page coming soon');return false">Terms &amp; Conditions</a></li><li><a href="#" onclick="toast('Return policy page coming soon');return false">Return &amp; Refund</a></li></ul></div>
     <div><h4 class="fh">Contact</h4><ul class="fct">
@@ -1165,7 +1220,7 @@ header.top,nav.mn{animation-name:pvDownT}
       <li><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-ph="address">Shop address, Dhaka, Bangladesh</span></li>
     </ul>
     <div class="soc"><a href="#" data-ph="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg></a><a href="https://wa.me/8801880972500" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7a11.6 11.6 0 0 1-4.5-4c-.4-.6-1-1.7-1-2.8 0-1.2.6-1.8.9-2 .2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a><a href="#" data-ph="youtube" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2-2C19 5 12 5 12 5s-7 0-9 .5a3 3 0 0 0-2 2A31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.5 3 3 0 0 0 2 2c2 .5 9 .5 9 .5s7 0 9-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-4.5 31 31 0 0 0-.5-4.5zM9.7 15.3V8.7L15.5 12z"/></svg></a><a href="#" data-ph="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></div>
-    <div class="pay"><span style="color:#e2136e">bKash</span><span style="color:#b25a00">Nagad</span><span style="color:#8c3494">Rocket</span><span style="color:var(--gr2)">Cash on Delivery</span></div>
+    <div class="pay"><span class="pb"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>bKash</span><span class="pn"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Nagad</span><span class="pr"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Rocket</span><span class="pc"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Cash on Delivery</span></div>
     </div>
   </div>
   <div class="cp"><span>© <span id="yr">2026</span> PetVerse. All rights reserved. · <a href="#" onclick="trackOrder();return false">Track Order</a> · <a href="admin/" rel="nofollow">Admin</a></span></div>
@@ -1352,7 +1407,7 @@ const PETS=[
  ["1425082661705-1834bfd09dca","Small Pet","Hamster & more","#shop/pet/hamster"],
  ["1522069169874-c58ec4b76be5","Fish","Flakes & care","#shop/pet/fish"]
 ];
-const SVC=[["💉", "Vaccination", "Core vaccines for cats and dogs on schedule.", "#f3e9ff", "1725409796872-8b41e8eca929"], ["✂️", "Grooming", "Bath, brushing and a neat, clean look.", "#ffe8f1", "1772437883387-8076cf660c65"], ["💊", "Deworming", "Regular deworming to keep your pet healthy.", "#e8fbe9", "1587854692152-cbe660dbde88"], ["🧑‍⚕️", "Assistant Vet Support", "Help with routine care, dressing and treatment.", "#e6f4ff", "1700665537604-412e89a285c3"], ["💉", "Injection", "Given as per your doctor’s prescription.", "#fff1de", "1770836037275-38b44e4b101f"], ["🩸", "Blood Test & FPV/FIP Test", "Sample collection and test reports.", "#ffe9e9", "1606206591513-adbfbdd7a177"], ["🧴", "Medicated Bathing", "For skin problems, ticks and fleas.", "#eafff5", "1647002380358-fc70ed2f04e0"], ["✂️", "Nail Cutting", "Safe, gentle nail trimming.", "#fff8d9", "1735463358600-b62899139262"], ["👂", "Ear Cleaning", "Clean ears to prevent infection.", "#f3e9ff", "1780378513719-ec354e38f1ad"], ["🍽️", "Pet Food & Accessories", "Food, litter, toys and daily care items.", "#ffefe4", "1558993457-4bc6ec2c3734"], ["💊", "Pet Medicine Delivery", "Medicine delivered to your door.", "#e6f4ff", "1471864190281-a93a3070b6de"], ["📞", "Book by Phone", "Call 01880972500 for any service.", "#e8fbe9", "1728013274420-ed02b1f58887"]];
+const SVC=[["💉", "Vaccination", "Core vaccines for cats and dogs on schedule.", "#f3e9ff", "1725409796872-8b41e8eca929"], ["✂️", "Grooming", "Bath, brushing and a neat, clean look.", "#ffe8f1", "1772437883387-8076cf660c65"], ["💊", "Deworming", "Regular deworming to keep your pet healthy.", "#e8fbe9", "1587854692152-cbe660dbde88"], ["🧑‍⚕️", "Assistant Vet Support", "Help with routine care, dressing and treatment.", "#e6f4ff", "1700665537604-412e89a285c3"], ["💉", "Injection", "Given as per your doctor’s prescription.", "#fff1de", "1770836037275-38b44e4b101f"], ["🩸", "Blood Test & FPV/FIP Test", "Sample collection and test reports.", "#ffe9e9", "1606206591513-adbfbdd7a177"], ["🧴", "Medicated Bathing", "For skin problems, ticks and fleas.", "#eafff5", "1647002380358-fc70ed2f04e0"], ["✂️", "Nail Cutting", "Safe, gentle nail trimming.", "#fff8d9", "1735463358600-b62899139262"], ["👂", "Ear Cleaning", "Clean ears to prevent infection.", "#f3e9ff", "1780378513719-ec354e38f1ad"], ["🍽️", "Pet Food & Accessories", "Food, litter, toys and daily care items.", "#ffefe4", "1558993457-4bc6ec2c3734"], ["💊", "Pet Medicine Delivery", "Medicine delivered to your door.", "#e6f4ff", "1471864190281-a93a3070b6de"], ["🩺", "Home Service", "Our vet comes to your home in Dhaka.", "#e8fbe9", "1728013274420-ed02b1f58887"]];
 let WA="8801880972500";
 const tk=n=>"৳ "+n.toLocaleString("en-IN");
 let cart={},wish=new Set();
@@ -1360,7 +1415,8 @@ try{cart=JSON.parse(localStorage.getItem("pv_cart")||"{}");wish=new Set(JSON.par
 const all={};
 const US=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w||800}&h=${w||800}&fit=crop&q=80&auto=format`;
 const PAGES=/github\.io$/.test(location.hostname);
-const IMW=(u,w)=>{u=String(u||"");if(!u||!/^https:\/\//.test(u))return u;if(/^https:\/\/mikipetstore\.com\/cdn\/shop\//.test(u))return /[?&]width=\d+/.test(u)?u.replace(/([?&]width=)\d+/,"$1"+w):u+(u.includes("?")?"&":"?")+"width="+w;if(window.PV_SSR&&!/images\.unsplash\.com|wa\.me/.test(u))return "img.php?w="+w+"&u="+encodeURIComponent(u);return u};
+const AWM=u=>{try{const m=u.match(/^https:\/\/cdn2\.arogga\.com\/([A-Za-z0-9+\/=_-]+)(.*)$/);if(!m)return u;const j=JSON.parse(atob(m[1]));if(!(j.edits&&j.edits.overlayWith))return u;delete j.edits.overlayWith;return "https://cdn2.arogga.com/"+btoa(JSON.stringify(j)).replace(/=+$/,"")+m[2]}catch(e){return u}};
+const IMW=(u,w)=>{u=String(u||"");if(!u||!/^https:\/\//.test(u))return u;if(/^https:\/\/cdn2\.arogga\.com\//.test(u))return AWM(u);if(window.PV_SSR&&/^https:\/\/mikipetstore\.com\/cdn\/shop\//.test(u))return "img.php?w="+(w<=300?300:w<=480?480:800)+"&u="+encodeURIComponent(u);if(/^https:\/\/mikipetstore\.com\/cdn\/shop\//.test(u))return /[?&]width=\d+/.test(u)?u.replace(/([?&]width=)\d+/,"$1"+w):u+(u.includes("?")?"&":"?")+"width="+w;if(window.PV_SSR&&!/images\.unsplash\.com|wa\.me/.test(u))return "img.php?w="+w+"&u="+encodeURIComponent(u);return u};
 const cw=u=>IMW(u,480);
 function pimg(x){if(!x.i&&!x.u&&!x.r)return `<div class="fbb"><b>${x.b||"PetVerse"}</b><small>${x.t||""}</small></div>`;if(x.r&&(!x.i||(NL(x.i))))return `<img src="${cw(x.r)}" alt="${esc(x.n)}" loading="lazy" width="600" height="600" style="object-fit:contain;background:#fff" onerror="fr(this)">`;if(x.r)return `<img src="${/^(https?:|data:)/.test(x.i)?x.i:"img/"+x.i}" data-r="${cw(x.r)}" alt="${esc(x.n)}" loading="lazy" width="600" height="600" style="object-fit:contain;background:#fff" onerror="fr(this)">`;return x.u?`<img class="ph" src="${US(x.u)}" alt="${x.n}" loading="lazy" width="600" height="600" onerror="fb(this)">`:`<img src="${/^(https?:|data:)/.test(x.i)?x.i:"img/"+x.i}" alt="${esc(x.n)}" loading="lazy" width="600" height="600" style="object-fit:contain;background:#fff">`}
 function fr(el){const r=el.dataset.r;if(r){el.removeAttribute("data-r");el.src=r;return}const x=all[el.closest("[data-id]")?.dataset.id]||{};const d=document.createElement("div");d.className="fbb";d.innerHTML=`<b>${x.b||"PetVerse"}</b><small>${x.t||"Cat Food"}</small>`;el.replaceWith(d)}
@@ -1396,7 +1452,7 @@ function q(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();
 function drawCart(){
  const ids=Object.keys(cart).filter(k=>all[k.split("|")[0]]);let t=0;
  document.getElementById("cl").innerHTML=ids.length?ids.map(k=>{const [id,v]=k.split("|"),x=all[id];t+=(x.p||0)*cart[k];return `<div class="ci">${x.i||x.u||x.r?`<img src="${thumb(x)}" data-r="${x.r||""}" onerror="pf(this)" alt="">`:`<img alt="" style="visibility:hidden">`}<div><b>${esc(x.n)}</b><small>${v?esc(v)+" · ":""}${tk(x.p||0)}</small></div><div class="q"><button onclick="q('${k}',-1)" aria-label="Less">−</button><span>${cart[k]}</span><button onclick="q('${k}',1)" aria-label="More">+</button></div></div>`}).join(""):`<div class="empty">🐾<br>Your cart is empty.<br>Add something your pet will love.</div>`;
- document.getElementById("cf").innerHTML=ids.length?`<div class="tot"><span>Subtotal</span><span>${tk(t)}</span></div><button class="btn" style="justify-content:center;width:100%" onclick="checkout()">Checkout →</button><a class="btn g" style="justify-content:center" target="_blank" rel="noopener" href="${waCartLink(ids,t)}" onclick="track('Contact')">Order on WhatsApp</a>`:"";
+ document.getElementById("cf").innerHTML=ids.length?`<div class="tot"><span>Subtotal</span><span>${tk(t)}</span></div>${offerPct()?`<div class="tot sm dc"><span>Friday offer ${offerPct()}% off</span><span>−${tk(Math.round(t*offerPct()/100))}</span></div>`:""}<button class="btn" style="justify-content:center;width:100%" onclick="checkout()">Checkout →</button>`:"";
 }
 function waCartLink(ids,t){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Hello PetVerse, I want to order:\n"+ids.map(k=>{const [id,v]=k.split("|");return "- "+all[id].n+(v?" ("+v+")":"")+" x"+cart[k]}).join("\n")+"\nTotal: "+tk(t))}
 function openCart(){drawCart();document.getElementById("drawer").classList.add("on")}
@@ -1414,16 +1470,20 @@ function auto(){clearInterval(timer);timer=setInterval(()=>show(cur+1),5000)}
 show(0);auto();
 const sd=document.getElementById("slider");sd.addEventListener("mouseenter",()=>clearInterval(timer));sd.addEventListener("mouseleave",auto);
 let sx=0;sd.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});sd.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(d<0?1:-1)});
-function book(f){const d=Object.fromEntries(new FormData(f));
- try{if(typeof SRV!=="undefined"&&SRV)fetch("shop-api.php?a=booking",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).catch(()=>{})}catch(e){}
- const m=`Hello PetVerse, I want to book an appointment:\nName: ${d.name}\nPhone: ${d.phone}\nPet: ${d.pet}\nService: ${d.service}\nDate: ${d.date}, ${d.time}\nArea: ${d.area}`+(d.note?`\nNote: ${d.note}`:"");
- window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank");toast("Opening WhatsApp to send your booking ✓");return false}
+async function book(f){const d=Object.fromEntries(new FormData(f)),btn=f.querySelector(".bkgo");
+ const ph=(d.phone||"").replace(/[^\d]/g,"").replace(/^88/,"");if(!/^01[3-9]\d{8}$/.test(ph)){toast("Please enter a valid 11-digit phone number");return false}
+ let r=null;if(typeof SRV!=="undefined"&&SRV){btn.disabled=true;btn.textContent="Sending…";try{r=await(await fetch("shop-api.php?a=booking",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})).json()}catch(e){}btn.disabled=false;btn.textContent="Confirm Booking →";
+  if(!r){toast("Network problem. Please try again, or call 01880972500.");return false}if(r.error){toast(r.error);return false}}
+ else{const m=`Hello PetVerse, I want to book an appointment:\nName: ${d.name}\nPhone: ${d.phone}\nPet: ${d.pet}\nService: ${d.service}\nDate: ${d.date}, ${d.time}\nArea: ${d.area}`+(d.note?`\nNote: ${d.note}`:"");window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")}
+ track("Schedule");pvModal(`<div class="bk-ok"><div class="ck">✓</div><h3 style="margin:0 0 6px">Booking received!</h3><p style="margin:0 0 6px"><b>${esc(d.service)}</b> for your ${esc(d.pet.toLowerCase())}<br>${esc(d.date)} · ${esc(d.time)}</p>${r&&r.no?`<p class="co-n">Booking no. <b>${esc(r.no)}</b></p>`:""}<p class="co-n">We will call you on ${esc(ph)} soon to confirm.</p><button class="btn" style="justify-content:center;width:100%;margin-top:8px" onclick="pvClose()">OK</button></div>`,"sm");f.reset();bkSync();return false}
+function bkSync(){const f=document.getElementById("bkf");if(!f)return;document.querySelectorAll("#bchs .bch").forEach(b=>b.classList.toggle("on",b.dataset.v===f.service.value));document.querySelectorAll("#tslots .ts").forEach(b=>b.classList.toggle("on",b.dataset.v===f.time.value))}
+document.addEventListener("click",e=>{const b=e.target.closest("#bchs .bch,#tslots .ts");if(!b)return;const f=document.getElementById("bkf");(b.classList.contains("ts")?f.time:f.service).value=b.dataset.v.replace(/&amp;/g,"&");bkSync()});
 function sendMsg(f){const d=Object.fromEntries(new FormData(f));window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(`Hello PetVerse,\nName: ${d.name}\nPhone: ${d.phone}\n${d.msg}`),"_blank");f.reset();return false}
 (function(){let k=0;setInterval(()=>{const s=document.querySelectorAll(".tick span");if(s.length<2)return;if(k>=s.length)k=0;s[k].classList.remove("on");s[k].classList.add("out");const p=s[k];setTimeout(()=>p.classList.remove("out"),600);k=(k+1)%s.length;s[k].classList.add("on")},3500)})();
 const bd=document.querySelector('#bkf input[type=date]');if(bd){const n=new Date();bd.min=n.toISOString().slice(0,10)}
 (function(){const c=document.getElementById("cd");if(!c)return;const b=c.querySelectorAll("b");const tick=()=>{const n=new Date();let e=new Date(n);e.setHours(24,0,0,0);if(window.DEAL_END&&new Date(window.DEAL_END)>n)e=new Date(window.DEAL_END);let s=Math.max(0,(e-n)/1000|0);const h=s/3600|0,m=(s%3600)/60|0,x=s%60;[h,m,x].forEach((v,i)=>b[i].textContent=String(v).padStart(2,"0"))};tick();setInterval(tick,1000)})();
 function va(a){const sec=a.closest("section"),gg=sec&&sec.querySelector(".grid[data-cat]");if(gg){location.hash="#shop/"+(sec.id==="cat-food"?"cat":gg.dataset.cat);return false}const g0=a.closest(".wrap").querySelector(".grid.lim");if(innerWidth>760){const g1=a.closest(".wrap").querySelector(".grid");if(!g0&&g1){const on=g1.classList.toggle("all");a.textContent=on?"Show less ↑":"View All →";return false}if(!g0)return true;const on=g0.classList.toggle("all");a.textContent=on?"Show less ↑":"View All →";return false}const g=a.closest(".wrap").querySelector(".grid");const on=g.classList.toggle("all");a.textContent=on?"Show less ↑":"View All →";if(!on)g.scrollLeft=0;return false}
-function pick(n){const s=document.querySelector('#bkf select[name=service]');if(!s)return;for(const o of s.options)if(o.text.toLowerCase().startsWith(n.toLowerCase().slice(0,10)))s.value=o.value}
+function pick(n){const s=document.querySelector('#bkf select[name=service]');if(!s)return;for(const o of s.options)if(o.text.toLowerCase().startsWith(n.toLowerCase().slice(0,10)))s.value=o.value;bkSync()}
 render();
 
 /* banner pills + tile prices from live product data */
@@ -1441,6 +1501,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
 <script>
 /* ===== PetVerse shop: live data from the admin panel, checkout, quick view, order tracking, Pixel/GA ===== */
 let SITE={},SRV=false;
+function offerPct(){const o=SITE.offer||{};if(o.on===0)return 0;const day=+(o.day??5),d=new Date(Date.now()+216e5).getUTCDay();return d===day?Math.max(0,Math.min(90,+(o.pct??10))):0}
+function offerBar(){const b=document.getElementById("ofb");if(!b)return;const o=SITE.offer||{};if(o.on===0){b.hidden=true;return}const pct=+(o.pct??10),D=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][+(o.day??5)]||"Friday";
+ if(offerPct()){b.className="ofb";b.innerHTML=`🎉 ${D} Offer is LIVE: <b>${pct}% OFF</b> on every product today. Discount is added at checkout.`}else{b.className="ofb off";b.innerHTML=`🎁 Every ${D}: <b>${pct}% OFF</b> on all products at PetVerse`}b.hidden=false}
+document.addEventListener("DOMContentLoaded",offerBar);
 const isrc=s=>!s?"":/^(https?:|data:)/.test(s)?s:"img/"+String(s).replace(/^img\//,"");
 const PVP=(window.PV_PREFIX||"pvd")+"_";
 const LSG=k=>{try{const v=localStorage.getItem(PVP+k);return v?JSON.parse(v):null}catch(e){return null}};
@@ -1500,22 +1564,22 @@ function checkout(){const L=cartLines();if(!L.length){toast("Your cart is empty"
  </form>`;
  document.getElementById("cf").innerHTML=`<div id="coSum"></div><button class="btn" style="justify-content:center;width:100%" form="cof" id="coBtn">Confirm Order</button><button class="btn w" style="justify-content:center;width:100%" onclick="drawCart()">← Back to cart</button>`;
  coSum()}
-function coSum(){const f=document.getElementById("cof");if(!f)return;const L=cartLines(),sub=L.reduce((a,l)=>a+l.x.p*l.q,0),ship=shipFor(f.area.value,sub),p=f.pay.value,pay=SITE.payment||{};
- document.getElementById("coSum").innerHTML=`<div class="tot sm"><span>Subtotal (${L.reduce((a,l)=>a+l.q,0)} items)</span><span>${tk(sub)}</span></div><div class="tot sm"><span>Delivery</span><span>${ship?tk(ship):"Free"}</span></div><div class="tot"><span>Total</span><span>${tk(sub+ship)}</span></div>`;
- const t=document.getElementById("coTrx");t.hidden=p==="cod";if(p!=="cod")document.getElementById("coPayTx").textContent=`Send ${tk(sub+ship)} to ${p==="bkash"?"bKash":"Nagad"} ${pay[p]} (Send Money), then write the transaction ID below. ${pay.note||""}`}
+function coSum(){const f=document.getElementById("cof");if(!f)return;const L=cartLines(),sub=L.reduce((a,l)=>a+l.x.p*l.q,0),ship=shipFor(f.area.value,sub),p=f.pay.value,pay=SITE.payment||{},dc=Math.round(sub*offerPct()/100);
+ document.getElementById("coSum").innerHTML=`<div class="tot sm"><span>Subtotal (${L.reduce((a,l)=>a+l.q,0)} items)</span><span>${tk(sub)}</span></div>${dc?`<div class="tot sm dc"><span>Offer discount (${offerPct()}%)</span><span>−${tk(dc)}</span></div>`:""}<div class="tot sm"><span>Delivery</span><span>${ship?tk(ship):"Free"}</span></div><div class="tot"><span>Total</span><span>${tk(sub-dc+ship)}</span></div>`;
+ const t=document.getElementById("coTrx");t.hidden=p==="cod";if(p!=="cod")document.getElementById("coPayTx").textContent=`Send ${tk(sub-dc+ship)} to ${p==="bkash"?"bKash":"Nagad"} ${pay[p]} (Send Money), then write the transaction ID below. ${pay.note||""}`}
 async function placeOrder(f){const D=Object.fromEntries(new FormData(f)),L=cartLines(),btn=document.getElementById("coBtn");
  const ph=D.phone.replace(/[^\d]/g,"").replace(/^88/,"");if(!/^01[3-9]\d{8}$/.test(ph)){toast("Please enter a valid 11-digit phone number");return false}
- const sub=L.reduce((a,l)=>a+l.x.p*l.q,0),ship=shipFor(D.area,sub);
+ const sub=L.reduce((a,l)=>a+l.x.p*l.q,0),ship=shipFor(D.area,sub),dc=Math.round(sub*offerPct()/100);
  btn.disabled=true;btn.textContent="Placing order…";
  const body={...D,phone:ph,items:L.map(l=>({id:l.id,q:l.q,v:l.v}))};let r=null;
  if(SRV){try{r=await(await fetch("shop-api.php?a=order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})).json()}catch(e){r=null}}
+ if(SRV&&!r){toast("Network problem. Please try again, or call 01880972500.");btn.disabled=false;btn.textContent="Confirm Order";return false}
  if(r&&r.error){toast(r.error);btn.disabled=false;btn.textContent="Confirm Order";return false}
- let no=r&&r.no,total=r?r.total:sub+ship;
- if(!r){/* no server (demo / static): keep it in the demo admin if it is open in this browser, and send on WhatsApp */
+ let no=r&&r.no,total=r?r.total:sub-dc+ship;
+ if(!r){/* no server (demo / static): keep it in the demo admin in this browser */
   no="PV-"+Math.random().toString(36).slice(2,8).toUpperCase();
-  try{const O=LSG("orders");if(O){O.unshift({no,t:Date.now()/1000|0,name:D.name,phone:ph,address:D.address,area:D.area,note:D.note||"",pay:D.pay,trx:D.trx||"",items:L.map(l=>({id:l.id,n:l.x.n,b:l.x.b||"",q:l.q,p:l.x.p,i:l.x.i||"",v:l.v})),sub,ship,total,status:"pending",src:"website"});localStorage.setItem(PVP+"orders",JSON.stringify(O))}}catch(e){}
-  const m=`Hello PetVerse, new order ${no}\n`+L.map(l=>`- ${l.x.n}${l.v?" ("+l.v+")":""} x${l.q} = ${tk(l.x.p*l.q)}`).join("\n")+`\nDelivery: ${tk(ship)}\nTotal: ${tk(total)}\nName: ${D.name}\nPhone: ${ph}\nAddress: ${D.address} (${D.area==="out"?"Outside":"Inside"} Dhaka)\nPayment: ${D.pay.toUpperCase()}${D.trx?" TrxID "+D.trx:""}`+(D.note?`\nNote: ${D.note}`:"");
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")}
+  try{const O=LSG("orders");if(O){O.unshift({no,t:Date.now()/1000|0,name:D.name,phone:ph,address:D.address,area:D.area,note:D.note||"",pay:D.pay,trx:D.trx||"",items:L.map(l=>({id:l.id,n:l.x.n,b:l.x.b||"",q:l.q,p:l.x.p,i:l.x.i||"",v:l.v})),sub,disc:dc,ship,total,status:"pending",src:"website"});localStorage.setItem(PVP+"orders",JSON.stringify(O))}}catch(e){}
+  }
  track("Purchase",null,{value:total,content_ids:L.map(l=>l.id),num_items:L.length,eventID:no});
  cart={};save();counts();
  document.getElementById("cl").innerHTML=`<div class="co-ok"><div class="ck">✓</div><h4>Thank you, ${esc(D.name)}!</h4><p>Your order <b>${esc(no)}</b> is placed.</p><p>Total <b>${tk(total)}</b> · ${D.pay==="cod"?"Cash on Delivery":D.pay}</p><p class="co-n">We will call you on ${esc(ph)} to confirm. Keep your order number to track it.</p></div>`;
@@ -1559,7 +1623,7 @@ function applyReviews(R){R=(Array.isArray(R)?R:[]).filter(r=>r.on!==0&&r.text);c
 function applyBanners(B){B=(Array.isArray(B)?B:[]).filter(b=>b.on!==0&&b.img);if(!B.length)return;const sd=document.getElementById("slider");
  B.slice().reverse().forEach(b=>{const d=document.createElement("div");d.className="slide";d.innerHTML=`<a href="${esc(b.link||"#cat-food")}"><img class="full" src="${esc(isrc(b.img))}" alt="${esc(b.title||"PetVerse offer")}"></a>`;sd.prepend(d)});
  sl.forEach(e=>e.classList.remove("on"));sl.splice(0,sl.length,...sd.querySelectorAll(".slide"));dt.innerHTML=sl.map((_,i)=>`<button aria-label="Slide ${i+1}" onclick="show(${i},1)"></button>`).join("");cur=0;sl[0].classList.add("on");dt.children[0].classList.add("on");auto()}
-function applySite(S){if(!S||typeof S!=="object")return;SITE=S;const st=S.store||{},cms=S.cms||{};
+function applySite(S){if(!S||typeof S!=="object")return;SITE=S;offerBar();const st=S.store||{},cms=S.cms||{};
  const oldPh="01880972500",ph=(st.phone||"").trim();
  if(ph&&ph!==oldPh){document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+ph;a.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=n.textContent.replace(oldPh,ph)})});document.querySelectorAll("img[alt*='"+oldPh+"']").forEach(i=>i.alt=i.alt.replace(oldPh,ph))}
  const wa=(st.whatsapp||"").replace(/\D/g,"");if(wa&&wa!==WA){document.querySelectorAll('a[href*="wa.me/'+WA+'"]').forEach(a=>a.href=a.href.replace(WA,wa));WA=wa}
@@ -1600,7 +1664,7 @@ const INFO={
  small:["Bird & Small Pet","Food and care for birds, rabbits, hamsters and more.","#15803d","#4ade80"],
  offers:["Offers & Deals","The best discounts in the shop right now.","#b91c1c","#f43f5e"],
  wish:["My Wishlist","The products you saved for later.","#9d174d","#ec4899"]};
-const SECS={services:["Pharmacy & Vet Support","Vaccination, deworming, grooming and medicine for your pet.","#0e7490","#22d3ee","💊"],"home-service":["Home Vet Service","Our vet team comes to your home in Dhaka.","#047857","#34d399","🩺"],booking:["Book an Appointment","Pick a service, date and time. We confirm on WhatsApp.","#6d28d9","#a78bfa","📅"],about:["About PetVerse","Caring for every paw, every need, in Dhaka.","#4a0e7a","#9b4dff","🐾"],contact:["Contact Us","Call, WhatsApp or visit our Bashundhara R/A branch.","#be185d","#f472b6","📞"],"shop-by-pet":["Shop by Pet","Choose your pet and see everything for them.","#b45309","#fbbf24","🐶"]};
+const SECS={services:["Pharmacy & Vet Support","Vaccination, deworming, grooming and medicine for your pet.","#0e7490","#22d3ee","💊"],"home-service":["Home Vet Service","Our vet team comes to your home in Dhaka.","#047857","#34d399","🩺"],booking:["Book an Appointment","Pick a service, date and time. We call you to confirm.","#6d28d9","#a78bfa","📅"],about:["About PetVerse","Caring for every paw, every need, in Dhaka.","#4a0e7a","#9b4dff","🐾"],contact:["Contact Us","Call, WhatsApp or visit our Bashundhara R/A branch.","#be185d","#f472b6","📞"],"shop-by-pet":["Shop by Pet","Choose your pet and see everything for them.","#b45309","#fbbf24","🐶"]};
 const PETP={"pet/bird":["bird","Bird Food & Care","Seed mixes, parrot food and treats for happy birds.","#15803d","#4ade80"],"pet/rabbit":["rabbit","Rabbit Food & Care","Pellets, hay and veggies for healthy rabbits.","#be185d","#f9a8d4"],"pet/hamster":["hamster","Hamster & Small Pet","Cages, food and care for hamsters and small pets.","#b45309","#fcd34d"],"pet/fish":["fish","Fish Food & Care","Flakes and pellets for goldfish, betta and more.","#0369a1","#38bdf8"]};
 const OLD={"offers":"shop/offers","cat-food":"shop/cat","cat-toy":"shop/toy","cat-litter":"shop/litter","cat-accessories":"shop/acc","dog":"shop/dog","bird-small":"shop/small"};
 const HOME_T=document.title;
@@ -1656,8 +1720,8 @@ function productPage(id,again){const x=all[id];if(!x){SV.innerHTML=`<div class="
  const cols=(x.cl||"").split(",").map(v=>v.trim()).filter(Boolean),szs=(x.sz||"").split(",").map(v=>v.trim()).filter(Boolean);
  const rc=12+((id.length*7+(x.p||x.n.length))%40),d=SITE.delivery||{},pay=SITE.payment||{};
  const rel=(k?list(k):[]).filter(([i])=>i!==id).slice(0,10);
- const wa="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello PetVerse, I want to order: "+x.n+(x.p?" ("+tk(x.p)+")":""));
- SV.innerHTML=`<div class="pd-bc"><a href="#">Home</a><i>›</i>${k&&CATFOOD.includes(k)?`<a href="#shop/cat">Cat Food</a><i>›</i>`:""}${k?`<a href="#shop/${k}">${esc(cn)}</a><i>›</i>`:""}<span>${esc(x.n)}</span></div>
+ const wa="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello PetVerse, I have a question about: "+x.n+(x.p?" ("+tk(x.p)+")":""));
+ SV.innerHTML=`<button class="pd-bk" onclick="history.length>1?history.back():location.hash=''">‹ Back</button><div class="pd-bc"><a href="#">Home</a><i>›</i>${k&&CATFOOD.includes(k)?`<a href="#shop/cat">Cat Food</a><i>›</i>`:""}${k?`<a href="#shop/${k}">${esc(cn)}</a><i>›</i>`:""}<span>${esc(x.n)}</span></div>
  <article class="pd"><div class="qv-g"><div class="qv-main" data-id="${id}">${imgs.length?`<img id="qvImg" src="${esc(imgs[0].s)}" data-r="${esc(imgs[0].r===imgs[0].s?"":imgs[0].r)}" onerror="fr(this)" alt="${esc(x.n)}" width="600" height="600">`:`<div class="fbb"><b>${esc(x.b||"PetVerse")}</b><small>${esc(x.t||"")}</small></div>`}</div>
  ${imgs.length>1?`<div class="qv-th">${imgs.map((m,j)=>`<button class="${j?"":"on"}" data-c="${esc(m.c)}" aria-label="Photo ${j+1}" onclick="qvPick(this,'${esc(m.s)}')"><img src="${esc(m.s)}" alt="" onerror="this.style.visibility='hidden'"></button>`).join("")}</div>`:""}</div>
  <div class="pd-i qv-i">${x.b?`<span class="br">${esc(x.b)}</span>`:""}<h1>${esc(x.n)}</h1>
@@ -1669,7 +1733,7 @@ function productPage(id,again){const x=all[id];if(!x){SV.innerHTML=`<div class="
  ${szs.length?`<label class="qv-l">Size</label><div class="qv-ch" id="qvSz">${szs.map((v,j)=>`<button class="${j?"":"on"}" onclick="qvSel(this)">${esc(v)}</button>`).join("")}</div>`:""}
  ${cols.length?`<label class="qv-l">Colour</label><div class="qv-ch" id="qvCl">${cols.map((v,j)=>`<button class="${j?"":"on"}" onclick="qvSel(this);qvColor('${esc(v)}')">${esc(v)}</button>`).join("")}</div>`:""}
  <div class="qv-buy">${x.p?`<div class="qv-q"><button onclick="qvQ(-1)" aria-label="Less">−</button><b id="qvN">1</b><button onclick="qvQ(1)" aria-label="More">+</button></div><button class="btn" ${out?"disabled":""} onclick="qvAdd('${id}',0)">Add to Cart</button><button class="btn g" ${out?"disabled":""} onclick="qvAdd('${id}',1)">Buy Now</button>`:""}<button class="pd-wl${wish.has(id)?" on":""}" aria-label="Save to wishlist" onclick="tw(this,'${id}')"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button></div>
- <a class="pd-wa" target="_blank" rel="noopener" href="${wa}" onclick="track('Contact')"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>${x.p?"Order on WhatsApp":"Ask price on WhatsApp"}</a>
+ <a class="pd-wa" target="_blank" rel="noopener" href="${wa}" onclick="track('Contact')"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>${x.p?"Ask a question on WhatsApp":"Ask price on WhatsApp"}</a>
  <div class="pd-tr"><div><i>🚚</i><span><b>Fast delivery</b>Dhaka ${tk(+(d.inside??70))} · Outside ${tk(+(d.outside??130))}</span></div><div><i>💵</i><span><b>Cash on Delivery</b>${pay.bkash||pay.nagad?"bKash / Nagad too":"Pay when you get it"}</span></div><div><i>✅</i><span><b>100% original</b>From trusted brands</span></div><div><i>💬</i><span><b>Need help?</b>Call ${esc((SITE.store&&SITE.store.phone)||"01880972500")}</span></div></div>
  </div></article>
  ${x.p&&!out?`<div class="pd-sb"><span><small>${esc(x.b||"PetVerse")}</small><b>${tk(x.p)}</b></span><button class="btn" onclick="qvAdd('${id}',0)">Add to Cart</button><button class="btn g" onclick="qvAdd('${id}',1)">Buy Now</button></div>`:""}
@@ -1686,8 +1750,10 @@ window.svRoute=function(again){
  if(SECS[h]){document.body.classList.remove("sv-on","sv-pd");document.body.classList.add("sec-on");secPage(h);navOn(h);if(h!==last){const top=()=>scrollTo({top:0,behavior:"instant"});top();requestAnimationFrame(top);setTimeout(top,60)}last=h;return}
  if(document.body.classList.contains("sec-on")){document.body.classList.remove("sec-on");document.querySelectorAll("main>.sec-show").forEach(e=>e.classList.remove("sec-show"));if(!/^(shop|search|p|wishlist)/.test(h)){document.title=HOME_T;SV.innerHTML="";}}
  const m=h.match(/^(shop|search|p|wishlist)(?:\/(.*))?$/);
- if(!m){document.body.classList.remove("sv-pd");if(document.body.classList.contains("sv-on")){document.body.classList.remove("sv-on");document.title=HOME_T;SV.innerHTML="";const t=h&&document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:"instant"}),30);else scrollTo(0,0)}else if(last&&!h)scrollTo(0,0);last="";navOn(h);return}
+ if(!m){document.body.classList.remove("sv-pd");if(document.body.classList.contains("sv-on")){document.body.classList.remove("sv-on");document.title=HOME_T;SV.innerHTML="";const t=h&&document.getElementById(h);if(t)setTimeout(()=>t.scrollIntoView({behavior:"instant"}),30);else{const y=window._homeY||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),80)}}else if(last&&!h)scrollTo(0,0);last="";navOn(h);return}
  const changed=h!==last;if(changed&&!again){st.brand=""}
+ if(!document.body.classList.contains("sv-on")&&!document.body.classList.contains("sec-on"))window._homeY=scrollY;
+ if(changed&&!again){SV.classList.remove("pg-in");void SV.offsetWidth;SV.classList.add("pg-in")}
  document.body.classList.add("sv-on");document.body.classList.toggle("sv-pd",m[1]==="p");
  if(m[1]==="p")productPage(m[2],again);
  else if(m[1]==="search")shopPage("",null,m[2]||"");

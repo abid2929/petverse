@@ -14,6 +14,7 @@ $loc = false; foreach ((array)@glob(__DIR__ . '/img/p/*') as $lf) if (strpos(bas
 $add = '<script>window.PV_SSR=1' . ($loc ? ';window.PV_LOC=1' : '') . '</script>';
 if (!empty($seo['keys'])) $add .= '<meta name="keywords" content="' . $h($seo['keys']) . '">';
 if (!empty($seo['gsv'])) $add .= '<meta name="google-site-verification" content="' . $h(preg_replace('/[^A-Za-z0-9_\-]/', '', (string)$seo['gsv'])) . '">';
+if (!empty($seo['fbv'])) $add .= '<meta name="facebook-domain-verification" content="' . $h(preg_replace('/[^A-Za-z0-9_\-]/', '', (string)$seo['fbv'])) . '">';
 if (preg_match('/^\d{6,20}$/', $px)) $add .= "<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','$px');fbq('track','PageView');</script>";
 if (preg_match('/^G-[A-Z0-9]{4,15}$/i', $ga)) $add .= "<script async src=\"https://www.googletagmanager.com/gtag/js?id=$ga\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','$ga');</script>";
 $pos = stripos($html, '</head>');

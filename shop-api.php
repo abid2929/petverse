@@ -44,9 +44,14 @@ if ($a === 'order' && $_SERVER['REQUEST_METHOD'] === 'POST') {
   $d = $site['delivery'] ?? [];
   $ship = $area === 'out' ? (int)($d['outside'] ?? 130) : (int)($d['inside'] ?? 70);
   if (!empty($d['free_over']) && $sub >= (int)$d['free_over']) $ship = 0;
+  $of = $site['offer'] ?? []; $disc = 0;                                     // weekly offer (default: every Friday 10%)
+  if (($of['on'] ?? 1) !== 0 && ($of['on'] ?? 1) !== '0') {
+    $now = new DateTime('now', new DateTimeZone('Asia/Dhaka'));
+    if ((int)$now->format('w') === (int)($of['day'] ?? 5)) $disc = (int)round($sub * max(0, min(90, (float)($of['pct'] ?? 10))) / 100);
+  }
   $order = ['no' => 'PV-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 6)), 't' => time(), 'name' => $name, 'phone' => $phone, 'address' => $addr, 'area' => $area,
     'note' => trim(mb_substr((string)($b['note'] ?? ''), 0, 300)), 'pay' => $pay, 'trx' => trim(mb_substr((string)($b['trx'] ?? ''), 0, 40)),
-    'items' => $items, 'sub' => $sub, 'ship' => $ship, 'total' => $sub + $ship, 'status' => 'pending', 'src' => 'website'];
+    'items' => $items, 'sub' => $sub, 'disc' => $disc, 'ship' => $ship, 'total' => $sub - $disc + $ship, 'status' => 'pending', 'src' => 'website'];
   pv_update('orders', function ($o) use ($order) { array_unshift($o, $order); return $o; });
   // stock
   $need = []; foreach ($items as $it) $need[$it['id']] = ($need[$it['id']] ?? 0) + $it['q'];
@@ -62,6 +67,8 @@ if ($a === 'order' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     pv_sms($phone, "Thank you! Your $store order {$order['no']} (Tk {$order['total']}) is received. We will call you soon.");
     if (!empty($sec['sms_admin'])) pv_sms((string)$sec['sms_admin'], "New order {$order['no']}: Tk {$order['total']}, $name $phone");
   }
+  try { pv_tg_order($order); } catch (Throwable $e) {}
+  try { pv_push_all(); } catch (Throwable $e) {}
   pv_capi('Purchase', $order);
   out(['ok' => 1, 'no' => $order['no'], 'total' => $order['total'], 'ship' => $ship]);
 }
@@ -84,6 +91,8 @@ if ($a === 'booking' && $_SERVER['REQUEST_METHOD'] === 'POST') {   // service bo
   pv_update('bookings', function ($l) use ($k) { array_unshift($l, $k); return array_slice($l, 0, 3000); });
   $sec = pv_read('secrets');
   if (!empty($sec['sms_on_order']) && !empty($sec['sms_admin'])) pv_sms((string)$sec['sms_admin'], "New booking {$k['no']}: {$k['service']} ({$k['pet']}) {$k['date']}, {$k['name']} {$k['phone']}");
+  try { $h = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES); pv_tg("📅 <b>নতুন বুকিং {$k['no']}</b>\nসার্ভিস: " . $h($k['service']) . "\nপেট: " . $h($k['pet']) . "\nতারিখ: " . $h($k['date'] . ' ' . ($k['time'] ?? '')) . "\nএলাকা: " . $h($k['area'] ?? '') . "\n\n👤 " . $h($k['name']) . "\n📞 " . $k['phone'] . (!empty($k['note']) ? "\n📝 " . $h($k['note']) : '')); } catch (Throwable $e) {}
+  try { pv_push_all(); } catch (Throwable $e) {}
   out(['ok' => 1, 'no' => $k['no']]);
 }
 

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 if (!defined('PV_ROOT')) define('PV_ROOT', dirname(__DIR__));
 const PV_PUBLIC = ['products', 'categories', 'collections', 'reviews', 'banners', 'site'];
-const PV_PRIVATE = ['orders', 'bookings', 'users', 'secrets', 'rate', 'log', 'visits'];
+const PV_PRIVATE = ['orders', 'bookings', 'users', 'secrets', 'rate', 'log', 'visits', 'pt_cache', 'push'];
 const PV_GUARD = "<?php http_response_code(404); exit; ?>\n";
 
 function pv_path(string $name): string {
@@ -68,6 +68,72 @@ function pv_sms(string $number, string $msg): array {
   $url = str_replace(['{number}', '{message}'], [rawurlencode($num), rawurlencode($msg)], $tpl);
   $r = pv_http($url, ['timeout' => 12]);
   return ['ok' => $r['code'] >= 200 && $r['code'] < 300, 'msg' => substr($r['body'] ?: $r['err'], 0, 200)];
+}
+/* Telegram alert to the owner's phone (bot token + chat id in secrets) */
+function pv_tg(string $text, string $photo = ''): array {
+  $s = pv_read('secrets'); $tok = trim((string)($s['tg_token'] ?? '')); $chat = trim((string)($s['tg_chat'] ?? ''));
+  if ($tok === '' || $chat === '') return ['ok' => false, 'msg' => 'Telegram not set'];
+  $api = 'https://api.telegram.org/bot' . $tok . '/';
+  if ($photo !== '') {
+    $r = pv_http($api . 'sendPhoto', ['post' => ['chat_id' => $chat, 'photo' => $photo, 'caption' => mb_substr($text, 0, 1000), 'parse_mode' => 'HTML'], 'timeout' => 10]);
+    if ($r['code'] === 200) return ['ok' => true, 'msg' => 'sent'];
+  }
+  $r = pv_http($api . 'sendMessage', ['post' => ['chat_id' => $chat, 'text' => $text, 'parse_mode' => 'HTML', 'disable_web_page_preview' => 'true'], 'timeout' => 10]);
+  $j = json_decode($r['body'], true);
+  return ['ok' => $r['code'] === 200, 'msg' => $r['code'] === 200 ? 'sent' : (string)($j['description'] ?? ($r['err'] ?: 'Telegram error ' . $r['code']))];
+}
+function pv_site_url(): string {
+  $h = preg_replace('/[^a-z0-9.\-:]/i', '', (string)($_SERVER['HTTP_HOST'] ?? ''));
+  $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+  $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+  $dir = preg_replace('~/admin$~', '', $dir);
+  return ($https ? 'https://' : 'http://') . $h . $dir . '/';
+}
+function pv_img_url(string $i, string $r = ''): string {
+  if (preg_match('~^https?://~', $r)) return $r;
+  if ($i === '') return '';
+  if (preg_match('~^https?://~', $i)) return $i;
+  return pv_site_url() . 'img/' . ltrim($i, '/');
+}
+function pv_tg_order(array $o): void {
+  $h = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES);
+  $lines = array_map(fn($i) => '• ' . $h($i['n']) . ($i['v'] ? ' (' . $h($i['v']) . ')' : '') . ' × ' . $i['q'] . ' = ৳' . ($i['p'] * $i['q']), $o['items']);
+  $t = "🛒 <b>নতুন অর্ডার {$o['no']}</b>\n" . implode("\n", $lines) .
+    (!empty($o['disc']) ? "\nছাড়: −৳{$o['disc']}" : '') . "\nডেলিভারি: ৳{$o['ship']}\n<b>মোট: ৳{$o['total']}</b> (" . strtoupper($o['pay']) . ")\n\n👤 " . $h($o['name']) . "\n📞 {$o['phone']}\n📍 " . $h($o['address']) . ($o['note'] ? "\n📝 " . $h($o['note']) : '');
+  $first = $o['items'][0] ?? []; $all = pv_all_products(); $x = $all[$first['id'] ?? ''] ?? [];
+  pv_tg($t, pv_img_url((string)($x['i'] ?? ''), (string)($x['r'] ?? '')));
+}
+/* Web push to the admin app on the owner's phone (no payload: the app asks the server what is new) */
+function pv_b64u(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
+function pv_push_keys(): array {
+  $P = pv_read('push');
+  if (empty($P['priv']) || empty($P['pub'])) {
+    $k = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
+    if (!$k) return [];
+    openssl_pkey_export($k, $pem); $d = openssl_pkey_get_details($k);
+    $pub = "\x04" . str_pad($d['ec']['x'], 32, "\0", STR_PAD_LEFT) . str_pad($d['ec']['y'], 32, "\0", STR_PAD_LEFT);
+    $P['priv'] = $pem; $P['pub'] = pv_b64u($pub); $P['subs'] = $P['subs'] ?? [];
+    pv_write('push', $P);
+  }
+  return $P;
+}
+function pv_der2raw(string $der): string {   // ECDSA DER signature -> 64 byte r||s
+  $o = 3; $lr = ord($der[$o]); $r = substr($der, $o + 1, $lr); $o += 1 + $lr + 1; $ls = ord($der[$o]); $s = substr($der, $o + 1, $ls);
+  return str_pad(ltrim($r, "\0"), 32, "\0", STR_PAD_LEFT) . str_pad(ltrim($s, "\0"), 32, "\0", STR_PAD_LEFT);
+}
+function pv_push_all(): void {
+  $P = pv_push_keys(); if (empty($P['subs'])) return;
+  $key = openssl_pkey_get_private($P['priv']); $dead = [];
+  foreach ($P['subs'] as $i => $sub) {
+    $ep = (string)($sub['endpoint'] ?? ''); $u = parse_url($ep); if (empty($u['host'])) { $dead[] = $i; continue; }
+    $h = pv_b64u(json_encode(['typ' => 'JWT', 'alg' => 'ES256']));
+    $c = pv_b64u(json_encode(['aud' => $u['scheme'] . '://' . $u['host'], 'exp' => time() + 43200, 'sub' => 'mailto:admin@' . preg_replace('/^www\./', '', (string)($_SERVER['HTTP_HOST'] ?? 'petversebd.com'))]));
+    openssl_sign("$h.$c", $sig, $key, OPENSSL_ALGO_SHA256);
+    $jwt = "$h.$c." . pv_b64u(pv_der2raw($sig));
+    $r = pv_http($ep, ['post' => '', 'timeout' => 8, 'headers' => ['TTL: 86400', 'Urgency: high', 'Content-Length: 0', 'Authorization: vapid t=' . $jwt . ', k=' . $P['pub']]]);
+    if (in_array($r['code'], [404, 410], true)) $dead[] = $i;
+  }
+  if ($dead) pv_update('push', function ($Q) use ($dead) { foreach ($dead as $i) unset($Q['subs'][$i]); $Q['subs'] = array_values($Q['subs'] ?? []); return $Q; });
 }
 /* Meta Conversions API (server side) */
 function pv_capi(string $event, array $order): void {

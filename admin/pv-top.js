@@ -10,7 +10,7 @@ NAV.push(
   ["orders", "Orders", "cart", "orders", "অর্ডার"],
   ["bookings", "Bookings", "cal", "bookings", "সার্ভিস বুকিং"],
   ["products", "Products", "box", "products", "প্রোডাক্ট"],
-  ["inventory", "Stock", "stock", "inventory", "স্টক"],
+  ["inventory", "Price & Stock", "stock", "inventory", "দাম ও স্টক"],
   ["categories", "Categories", "layers", "categories", "ক্যাটাগরি"],
   ["banners", "Banners", "image", "banners", "ব্যানার"],
   ["cms", "Homepage", "cms", "cms", "হোমপেজ"],
@@ -21,8 +21,8 @@ NAV.push(
   ["backup", "Backup", "dl", "backup", "সব ডাটা ডাউনলোড"]
 );
 // settings without courier / SMS
-for (const k of ["courier", "sms"]) { const i = SETTINGS.findIndex(s => s[0] === k); if (i > -1) SETTINGS.splice(i, 1) }
-const SET_BN = { store: "দোকানের তথ্য", delivery: "ডেলিভারি চার্জ", payment: "পেমেন্ট", pixel: "ফেসবুক পিক্সেল", seo: "গুগল SEO", security: "পাসওয়ার্ড" };
+for (const k of ["sms"]) { const i = SETTINGS.findIndex(s => s[0] === k); if (i > -1) SETTINGS.splice(i, 1) }
+const SET_BN = { courier: "কুরিয়ার", notify: "ফোন নোটিফিকেশন", store: "দোকানের তথ্য", delivery: "ডেলিভারি চার্জ", payment: "পেমেন্ট", pixel: "ফেসবুক পিক্সেল", seo: "গুগল SEO", security: "পাসওয়ার্ড" };
 const HEAD_BN = { "All orders": "সব অর্ডার", "Customers": "কাস্টমার", "Admins & roles": "অ্যাডমিন", "All products & catalogue": "সব প্রোডাক্ট", "Catalog collections": "বেস্ট সেলার / কালেকশন",
   "Category list": "ক্যাটাগরি", "Customer reviews": "কাস্টমার রিভিউ", "Hero banners": "ব্যানার", "Homepage content": "হোমপেজের লেখা", "Inventory & stock": "স্টক", "Service bookings": "সার্ভিস বুকিং" };
 
@@ -65,7 +65,7 @@ Admins = async function (V) { await _Admins(V); V.insertAdjacentHTML("afterbegin
 const _route = route;
 route = function () {
   const p = (location.hash.slice(1) || "").split("/")[0];
-  if (["courier", "reports"].includes(p)) { location.hash = "dashboard"; return }
+  if (["reports"].includes(p)) { location.hash = "dashboard"; return }
   if (p === "backup") { document.body.classList.remove("nav-open"); $("#bellPop").hidden = true; drawNav(); window.scrollTo(0, 0); return Backup($("#view")) }
   return _route();
 };
