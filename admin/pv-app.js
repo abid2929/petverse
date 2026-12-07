@@ -22,14 +22,14 @@ sendCourier = async function (no, b, by = "steadfast") {
 Inventory = async function (V, filter) {
   title("Price & Stock"); await load("products", true); let f = filter || "", q = ""; const ch = {};
   const all = allProducts(), n = c => all.filter(c).length, low = x => x.st !== undefined && x.st !== "" && x.st < 10;
-  V.innerHTML = head("Price & Stock", "এক পেজেই সব প্রোডাক্টের দাম আর স্টক বদলান। বদলানো ঘর বেগুনি হবে, তারপর নিচে Save চাপুন।", `<input id="psq" placeholder="Search product · খুঁজুন">`) +
+  V.innerHTML = head("Price & Stock", "এক পেজেই সব প্রোডাক্টের দাম আর স্টক বদলান। বদলানো ঘর বেগুনি হবে, তারপর নিচে Save চাপুন।", `<input id="psq" placeholder="Search product · খুঁজুন"><button class="btn" onclick="mktPrice(this)">🔄 Market price · বাজার দাম</button>`) +
     `<div class="tabs" id="itabs" style="margin-bottom:14px"><button data-f="">All<small>${all.length}</small></button><button data-f="noprice">No price<small>${n(x => !x.p)}</small></button><button data-f="low">Low stock<small>${n(low)}</small></button><button data-f="out">Out of stock<small>${n(x => x.st === 0)}</small></button></div>
     <div class="card"><div class="tw"><table class="tbl pse"><thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price ৳</th><th>Old price ৳ <i class="mu">(cut)</i></th><th>Stock <i class="mu">(empty = no limit)</i></th></tr></thead><tbody id="ilist"></tbody></table></div></div>
     <div class="pse-bar" id="psb" hidden><span id="psn"></span><span><button class="btn w s" onclick="route()">Cancel</button> <button class="btn gr" onclick="psSave(this)">${ic("check")} Save all</button></span></div>`;
   const draw = () => {
     const L = all.filter(x => (!q || (x.n + " " + (x.b || "")).toLowerCase().includes(q)) && (!f || (f === "noprice" ? !x.p : f === "low" ? low(x) : f === "out" ? x.st === 0 : true)));
     $("#ilist").innerHTML = L.length ? L.slice(0, 400).map(x => `<tr><td class="ph1">${thumb(x) || ""}</td><td class="nm"><b>${esc(x.n)}</b><br><span class="mu sm">${esc(x.b || "")}</span></td><td class="ct"><span class="tag">${esc(catName(x._k))}</span></td>
-      <td data-l="Price ৳"><input type="number" min="0" data-id="${esc(x.id)}" data-k="p" value="${ch[x.id]?.p ?? (x.p || "")}"></td><td data-l="Old price ৳"><input type="number" min="0" data-id="${esc(x.id)}" data-k="rp" value="${ch[x.id]?.rp ?? (x.rp || "")}"></td><td data-l="Stock"><input type="number" min="0" data-id="${esc(x.id)}" data-k="st" value="${ch[x.id]?.st ?? (x.st ?? "")}"></td></tr>`).join("") : `<tr><td colspan="6" class="empty">No products</td></tr>`;
+      <td data-l="Price ৳"><input type="number" min="0" data-id="${esc(x.id)}" data-k="p" value="${ch[x.id]?.p ?? (x.p || "")}"></td><td data-l="Old price ৳"><input type="number" min="0" data-id="${esc(x.id)}" data-k="o" value="${ch[x.id]?.o ?? (x.o || "")}"></td><td data-l="Stock"><input type="number" min="0" data-id="${esc(x.id)}" data-k="st" value="${ch[x.id]?.st ?? (x.st ?? "")}"></td></tr>`).join("") : `<tr><td colspan="6" class="empty">No products</td></tr>`;
     $$("#ilist input").forEach(i => { if (ch[i.dataset.id] && i.dataset.k in ch[i.dataset.id]) i.classList.add("ch"); i.oninput = () => { (ch[i.dataset.id] = ch[i.dataset.id] || {})[i.dataset.k] = i.value; i.classList.add("ch"); const c = Object.keys(ch).length; $("#psb").hidden = !c; $("#psn").textContent = c + " product(s) changed · " + c + "টি প্রোডাক্ট বদলেছে" } });
     $$("#itabs button").forEach(b => b.classList.toggle("on", b.dataset.f === f));
   };
@@ -38,7 +38,7 @@ Inventory = async function (V, filter) {
   window.psSave = async b => {
     for (const id in ch) { const P = findProd(id); if (!P) continue; const c = ch[id];
       if ("p" in c) { const v = +c.p || 0; if (v) P.x.p = v; else delete P.x.p }
-      if ("rp" in c) { const v = +c.rp || 0; if (v) P.x.rp = v; else delete P.x.rp }
+      if ("o" in c) { const v = +c.o || 0; if (v) P.x.o = v; else delete P.x.o }
       if ("st" in c) { if (c.st === "") delete P.x.st; else P.x.st = Math.max(0, +c.st) } }
     b.disabled = true; if (await save("products")) { toast("Saved ✓ দাম ও স্টক আপডেট হয়েছে"); bell(); route() } else b.disabled = false;
   };
@@ -77,3 +77,18 @@ function appCard() {
 { const _r = route; route = async function () { await _r(); const p = (location.hash.slice(1) || "dashboard").split("/")[0]; if (p === "dashboard" || p === "orders") { const c = appCard(); if (c && !$(".appcard")) { const V = $("#view"), t = V.querySelector(".ph"); (t || V.firstChild) ? (t || V.firstElementChild).insertAdjacentHTML("afterend", c) : V.insertAdjacentHTML("afterbegin", c) } } } }
 /* new orders while the app is open: refresh the list + badge every minute */
 setInterval(async () => { if (document.hidden || (typeof DEMO !== "undefined" && DEMO) || !ME || !can("orders")) return; const before = (DB.orders || []).length; await load("orders", true); if ((DB.orders || []).length > before) { drawNav(); if ((location.hash.slice(1) || "dashboard").startsWith("orders") && !$("#modal").hidden === false) route(); toast("🛒 নতুন অর্ডার এসেছে!") } }, 60000);
+
+/* ---------- market price check: compare our prices with today's prices of the shop our photos came from ---------- */
+async function mktPrice(b) {
+  if (typeof DEMO !== "undefined" && DEMO) return toast("Demo: works on the real site");
+  b.disabled = true; const t = b.textContent; b.textContent = "Checking… 30 sec"; const j = await api("price_sync", {}); b.disabled = false; b.textContent = t;
+  if (j.error) return toast(j.error);
+  const L = (j.items || []).filter(x => x.new !== x.old || x.cmp);
+  modal(`<div class="mh"><h3>Market prices · বাজারের দাম</h3><button class="ic" onclick="closeModal()">✕</button></div><div class="mb"><p class="mu" style="margin:0 0 10px">${j.items.length} products matched. ${L.length} have a different price. টিক দেওয়া গুলো Apply চাপলে বদলাবে। সাইজ/ওজন মিলিয়ে দেখে নিন।</p>
+   ${L.length ? `<div class="tw"><table class="tbl mkt"><thead><tr><th><input type="checkbox" checked onchange="$$('.mk').forEach(c=>c.checked=this.checked)"></th><th>Product</th><th>Now</th><th>Market</th><th>Size / pack</th></tr></thead><tbody>${L.map((x, i) => `<tr><td><input type="checkbox" class="mk" data-i="${i}" checked></td><td><b>${esc(x.n)}</b><br><span class="mu sm">${esc(x.title)}</span>${x.stock ? "" : ' <span class="tag r">out of stock there</span>'}</td><td>${x.old ? tk(x.old) : "—"}</td><td><b>${tk(x.new)}</b>${x.cmp ? `<br><s class="mu sm">${tk(x.cmp)}</s>` : ""}</td><td class="sm">${esc(x.var || "—")}${x.vars ? `<br><span class="mu">${esc(x.vars)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">All prices already match ✓</div>'}
+  </div><div class="mf"><span style="flex:1"></span><button class="btn w" onclick="closeModal()">Close</button>${L.length ? `<button class="btn gr" id="mkGo">${ic("check")} Apply selected</button>` : ""}</div>`, true);
+  const go = $("#mkGo"); if (go) go.onclick = async () => {
+    let n = 0; $$(".mk").forEach(c => { if (!c.checked) return; const x = L[+c.dataset.i], P = findProd(x.id); if (!P) return; P.x.p = x.new; if (x.cmp) P.x.o = x.cmp; else delete P.x.o; n++ });
+    go.disabled = true; if (await save("products")) { toast(n + " prices updated ✓"); closeModal(); route() } else go.disabled = false;
+  };
+}

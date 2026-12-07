@@ -251,3 +251,4 @@ body:has(#login:not([hidden])) #tabbar,body:has(#login:not([hidden])) .fab{displ
 .appcard b{font-size:16px}.appcard p{margin:2px 0 0;opacity:.9;font-size:13px}.appcard .btn{background:#fff;color:#4a0e7a}
 .cpick{display:grid;gap:12px}.cpick button{display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-align:left}.cpick button:hover{border-color:#7c3aed;background:#faf6ff}.cpick small{display:block;font-weight:400;color:var(--mu);font-size:12.5px}
 .cpick i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.mkt td:nth-child(2){min-width:170px}.mkt td:nth-child(5){min-width:110px}

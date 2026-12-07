@@ -253,6 +253,30 @@ if ($a === 'push_last') {   // what the phone notification shows
     out(['title' => '🛒 নতুন অর্ডার ' . $o['no'] . ' · ৳' . $o['total'], 'body' => ($i['n'] ?? '') . ($n > 1 ? ' + আরো ' . ($n - 1) . 'টি' : '') . "\n" . $o['name'] . ' · ' . $o['phone'], 'image' => pv_img_url((string)($x['i'] ?? ($i['i'] ?? '')), (string)($x['r'] ?? '')), 'url' => './#orders', 'tag' => $o['no']]); }
   out(['title' => 'PetVerse', 'body' => 'নতুন আপডেট আছে', 'url' => './']);
 }
+if ($a === 'price_sync') {   // read today's prices from the shop the product photos come from (matched by photo file name)
+  need('products'); @set_time_limit(150);
+  $fn = fn($src) => preg_replace('~\?.*$~', '', (string)substr((string)$src, (int)strrpos((string)$src, '/files/') + 7));
+  $map = []; $scanned = 0;
+  for ($pg = 1; $pg <= 15; $pg++) {
+    $r = pv_http("https://mikipetstore.com/products.json?limit=250&page=$pg", ['timeout' => 25, 'headers' => ['Accept: application/json', 'User-Agent: Mozilla/5.0']]);
+    $j = json_decode($r['body'], true); $L = $j['products'] ?? null;
+    if (!is_array($L)) { if ($pg === 1) out(['error' => 'Could not read the market prices now (' . ($r['code'] ?: $r['err']) . '). Try again later.']); break; }
+    if (!$L) break;
+    foreach ($L as $P) { $scanned++;
+      $vs = array_map(fn($v) => ['t' => (string)($v['title'] ?? ''), 'p' => (int)round((float)($v['price'] ?? 0)), 'c' => (int)round((float)($v['compare_at_price'] ?? 0)), 'img' => $fn($v['featured_image']['src'] ?? ''), 'ok' => !empty($v['available'])], (array)($P['variants'] ?? []));
+      foreach ((array)($P['images'] ?? []) as $im) { $f = $fn($im['src'] ?? ''); if ($f !== '' && !isset($map[$f])) $map[$f] = ['title' => (string)($P['title'] ?? ''), 'v' => $vs]; }
+    }
+  }
+  $out = [];
+  foreach (pv_read('products') as $cat => $list) foreach ($list as $k => $x) {
+    $u = (string)($x['r'] ?? ''); if (!preg_match('~^https://mikipetstore\.com/~', $u)) continue;
+    $f = $fn($u); if (!isset($map[$f])) continue; $m = $map[$f]; $v = $m['v'][0] ?? null;
+    foreach ($m['v'] as $vv) if ($vv['img'] === $f) { $v = $vv; break; }
+    if (!$v || $v['p'] <= 0) continue;
+    $out[] = ['id' => (string)($x['id'] ?? $cat . $k), 'n' => $x['n'], 'old' => (int)($x['p'] ?? 0), 'new' => $v['p'], 'cmp' => $v['c'] > $v['p'] ? $v['c'] : 0, 'title' => $m['title'], 'var' => $v['t'] === 'Default Title' ? '' : $v['t'], 'vars' => count($m['v']) > 1 ? implode(' · ', array_map(fn($q) => $q['t'] . ' ৳' . $q['p'], $m['v'])) : '', 'stock' => $v['ok']];
+  }
+  out(['items' => $out, 'scanned' => $scanned]);
+}
 if ($a === 'tg_test') { need('settings'); out(pv_tg("✅ PetVerse: টেলিগ্রাম নোটিফিকেশন চালু আছে। নতুন অর্ডার আর বুকিং এখানে আসবে।")); }
 if ($a === 'courier_send') {
   need('courier'); $no = (string)(body()['no'] ?? ''); $ord = null;
